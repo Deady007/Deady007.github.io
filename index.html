@@ -15,106 +15,261 @@
   <header class="topbar">
     <div class="wrap topbar-row">
       <a class="brand" href="#top">VIRAL PARMAR</a>
-      <span class="meta">VADODARA, IN &bull; PO / BA @ FISCAL OX</span>
+      <nav class="nav" aria-label="Primary">
+        <a href="#product">01.PRODUCT</a>
+        <a href="#ai">02.AI_MCP</a>
+        <a href="#infra">03.INFRA</a>
+        <a href="#security">04.SECURITY</a>
+        <a href="#stack">05.STACK</a>
+        <a href="Viral_Parmar_Resume.pdf" download>RESUME.PDF</a>
+      </nav>
     </div>
   </header>
 
   <main id="top" class="wrap">
-    <section class="intro">
-      <p class="eyebrow">SELECT ANY LINE TO EXPAND</p>
-      <h1>Business Analyst, AI Workflow Builder &amp; Systems Enthusiast.</h1>
+    <!-- HERO: Text Left | Stamp & Interactive Fact Card Right -->
+    <section class="split hero-split">
+      <div class="col-text">
+        <p class="eyebrow">VADODARA, IN &bull; PO / BA @ FISCAL OX</p>
+        <h1>Business Analyst, AI Workflow Builder &amp; Systems Enthusiast.</h1>
+        <p class="lead">
+          Turning complex pharma, laboratory, and enterprise workflows into clear, testable software &mdash; backed by hands-on cloud, Linux homelab, and security tooling.
+        </p>
+        <div class="hero-links">
+          <a class="btn-accent" href="#product">EXPLORE WORK &darr;</a>
+          <a href="https://www.linkedin.com/in/parmar-viral-13m711/" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+          <a href="https://github.com/Deady007" target="_blank" rel="noopener noreferrer">GITHUB</a>
+        </div>
+      </div>
+
+      <div class="col-art">
+        <div class="artifact-card hero-card">
+          <div class="stamp-seal" aria-hidden="true">
+            <svg viewBox="0 0 120 120" width="96" height="96">
+              <circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/>
+              <circle cx="60" cy="60" r="42" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <text x="60" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">VERIFIED</text>
+              <text x="60" y="70" text-anchor="middle" font-size="9" fill="currentColor">PO &bull; ISO 17025</text>
+            </svg>
+          </div>
+          <div class="card-header">
+            <span class="dot"></span>
+            <span>SYSTEM_STATUS: ACTIVE</span>
+          </div>
+          <p class="fact-display" id="fact-display">
+            Currently owning ERP &amp; ISO 17025 LIMS delivery at Fiscal Ox (Jul 2025&ndash;Present).
+          </p>
+          <div class="sticker-row">
+            <span class="sticker tilt-l">PO / BA</span>
+            <span class="sticker tilt-r">LINUX</span>
+            <span class="sticker">MCP_OPS</span>
+            <button type="button" class="cycle-btn" id="cycle-fact-btn">NEXT FACT &rarr;</button>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="index" aria-label="Profile Index">
-      <details open>
-        <summary>
-          <span class="num">01</span>
-          <span class="title">Product &amp; Delivery</span>
-          <span class="hint">Fiscal Ox &bull; Jul 2025&ndash;Present</span>
-        </summary>
-        <div class="panel">
-          <p>
-            Owning requirements, user stories, acceptance criteria, and end-to-end UAT across enterprise platforms:
-          </p>
-          <ul>
-            <li><strong>Pharma API ERP &amp; SCM:</strong> Procurement, inventory, FEFO lot allocation, batch planning, production execution, and ZPL/HTML labeling.</li>
-            <li><strong>ISO 17025 LIMS &amp; Asset Hub:</strong> Sample-to-COA workflows, calculation sheets, measurement uncertainty, calibration, daily verification, and competency matrices.</li>
-            <li><strong>Enterprise HRMS:</strong> Employee records, role-based access control, training evaluations, and staff authorizations.</li>
-          </ul>
-        </div>
-      </details>
+    <!-- 01: Text Left | Visual Artifact Right -->
+    <section id="product" class="split">
+      <div class="col-text">
+        <p class="section-num">01 / PRODUCT &amp; DELIVERY</p>
+        <h2>Enterprise Software Ownership</h2>
+        <p class="sub">Fiscal Ox &bull; July 2025 &ndash; Present</p>
+        <ul class="clean-list">
+          <li><strong>Pharma API ERP &amp; SCM:</strong> Procurement, inventory, FEFO lot allocation, batch planning, production execution, and ZPL/HTML labeling.</li>
+          <li><strong>ISO 17025 LIMS &amp; Asset Hub:</strong> Sample-to-COA workflows, calculation sheets, measurement uncertainty, calibration, daily verification, and competency matrices.</li>
+          <li><strong>Enterprise HRMS:</strong> Employee records, role-based access control, training evaluations, and staff authorizations.</li>
+        </ul>
+      </div>
 
-      <details>
-        <summary>
-          <span class="num">02</span>
-          <span class="title">AI Workflows &amp; MCPs</span>
-          <span class="hint">Atlas &bull; Automation &bull; Skills</span>
-        </summary>
-        <div class="panel">
-          <p>
-            Built an AI-assisted PO workflow (<strong>Atlas</strong>) on Linux that connects daily tools through <strong>MCP servers</strong> and custom reusable <strong>Skills</strong>:
-          </p>
-          <ul>
-            <li><strong>Integrations:</strong> Sprint0, Notion, Slack, Gmail, Google Docs/Sheets, and Obsidian visual context maps.</li>
-            <li><strong>Workflow:</strong> Turns raw call notes, screenshots, and QA findings into structured, dev-ready bug cards and user stories.</li>
-            <li><strong>Cross-PC &amp; Voice:</strong> Secret-redacted Git session sync across machines, paired with Wispr Flow voice dictation.</li>
-          </ul>
+      <div class="col-art">
+        <div class="artifact-card">
+          <div class="tab-bar" role="tablist" aria-label="Product Modules">
+            <button type="button" class="tab-btn active" data-module="erp">ERP_SCM</button>
+            <button type="button" class="tab-btn" data-module="lims">ISO_LIMS</button>
+            <button type="button" class="tab-btn" data-module="hrms">HRMS</button>
+          </div>
+          <div class="module-stage" id="module-stage">
+            <div class="stage-top">
+              <span class="rubber-stamp">SCOPE: LIVE + DEMO</span>
+              <span class="mono-id">MOD-01</span>
+            </div>
+            <h3>Pharma API ERP &amp; SCM</h3>
+            <p>End-to-end flow from Purchase Request and GRN to FEFO lot allocation, batch execution, and thermal ZPL/HTML label printing.</p>
+            <div class="sticker-row">
+              <span class="sticker">FEFO_LOTS</span>
+              <span class="sticker tilt-r">BATCH_PLAN</span>
+              <span class="sticker tilt-l">ZPL / HTML</span>
+            </div>
+          </div>
         </div>
-      </details>
+      </div>
+    </section>
 
-      <details>
-        <summary>
-          <span class="num">03</span>
-          <span class="title">Cloud, Homelab &amp; Networking</span>
-          <span class="hint">AWS &bull; Cloudflare &bull; Docker &bull; Linux</span>
-        </summary>
-        <div class="panel">
-          <p>
-            Hands-on infrastructure, server administration, and networking learned through real deployments and homelab builds:
-          </p>
-          <ul>
-            <li><strong>Cloud &amp; Edge:</strong> AWS fundamentals, Cloudflare DNS/tunnels (<code>cloudflared</code>), and Docker containerized services.</li>
-            <li><strong>Homelab &amp; OS Setup:</strong> Installing and configuring Linux environments, local services, and cross-device workflows.</li>
-            <li><strong>Networking:</strong> Understanding IP addressing, subnetting, local LAN routing, ports, and secure remote access.</li>
-          </ul>
+    <!-- 02: Visual Artifact Left | Text Right (VICE VERSA) -->
+    <section id="ai" class="split split-reverse">
+      <div class="col-art">
+        <div class="artifact-card pipeline-card">
+          <div class="stage-top">
+            <span class="rubber-stamp stamp-accent">ATLAS_WORKFLOW</span>
+            <span class="mono-id">MCP + SKILLS</span>
+          </div>
+          <div class="pipeline-diagram">
+            <div class="node">VOICE / NOTES<br><small>Wispr Flow</small></div>
+            <div class="arrow">&darr;</div>
+            <div class="node node-core">ATLAS COPILOT<br><small>Linux + Skills + Git Sync</small></div>
+            <div class="arrow">&darr;</div>
+            <div class="node-grid">
+              <span class="sticker">SPRINT0</span>
+              <span class="sticker tilt-l">NOTION</span>
+              <span class="sticker tilt-r">SLACK</span>
+              <span class="sticker">GMAIL</span>
+              <span class="sticker tilt-l">OBSIDIAN</span>
+            </div>
+          </div>
         </div>
-      </details>
+      </div>
 
-      <details>
-        <summary>
-          <span class="num">04</span>
-          <span class="title">Cybersecurity &amp; Analytics</span>
-          <span class="hint">Simulations &bull; RBAC &bull; Audit</span>
-        </summary>
-        <div class="panel">
-          <p>
-            Focused on security-minded requirements, access control, and structured anomaly investigation:
-          </p>
-          <ul>
-            <li><strong>Cybersecurity Analyst Job Simulation:</strong> Tata Group.</li>
-            <li><strong>Data Analytics Job Simulation:</strong> Deloitte Australia.</li>
-            <li><strong>Applied Focus:</strong> Role-based access control (RBAC), audit-trail verification, and data-integrity checks across enterprise apps.</li>
-          </ul>
-        </div>
-      </details>
+      <div class="col-text">
+        <p class="section-num">02 / AI WORKFLOWS &amp; MCPs</p>
+        <h2>Atlas Copilot &amp; Tool Orchestration</h2>
+        <p class="sub">Cross-PC AI PO System on Linux</p>
+        <ul class="clean-list">
+          <li><strong>MCP Integrations:</strong> Connected Sprint0, Notion, Slack, Gmail, Google Docs/Sheets, and Obsidian into one workspace.</li>
+          <li><strong>Reusable Skills:</strong> Built structured story-writing, UAT capture, and daily planning skills so specs stay consistent and dev-ready.</li>
+          <li><strong>Voice &amp; Cross-PC Sync:</strong> Secret-redacted Git session sync across machines, paired with Wispr Flow dictation.</li>
+        </ul>
+      </div>
+    </section>
 
-      <details>
-        <summary>
-          <span class="num">05</span>
-          <span class="title">Stack &amp; Background</span>
-          <span class="hint">Python &bull; TS &bull; Laravel &bull; BCA</span>
-        </summary>
-        <div class="panel">
-          <p>
-            Full-stack technical base supporting my product and systems work:
-          </p>
-          <ul>
-            <li><strong>Languages &amp; Frameworks:</strong> Python, TypeScript, JavaScript, PHP / Laravel, Flask, React, Node.js, HTML / CSS.</li>
-            <li><strong>Data &amp; Tools:</strong> MySQL, MongoDB, Git, GitHub, Jira / Sprint0, Excel.</li>
-            <li><strong>Experience &amp; Education:</strong> Laravel / Full-Stack Intern at Deepak Foundation (Dec 2024 &ndash; Mar 2025) &bull; BCA, The Maharaja Sayajirao University of Baroda (2022 &ndash; 2025).</li>
-          </ul>
+    <!-- 03: Text Left | Visual Artifact Right -->
+    <section id="infra" class="split">
+      <div class="col-text">
+        <p class="section-num">03 / CLOUD, HOMELAB &amp; NETWORKING</p>
+        <h2>Servers, Tunnels &amp; IP Routing</h2>
+        <p class="sub">AWS &bull; Cloudflare &bull; Docker &bull; Linux</p>
+        <ul class="clean-list">
+          <li><strong>Cloud &amp; Edge:</strong> AWS fundamentals, Cloudflare DNS &amp; secure tunnels (<code>cloudflared</code>), and Docker containerized services.</li>
+          <li><strong>Homelab &amp; OS Setup:</strong> Installing and configuring Linux operating systems, local services, and desktop/server workflows.</li>
+          <li><strong>Networking:</strong> Practical understanding of IP addressing, subnetting, ports, LAN routing, and remote access.</li>
+        </ul>
+      </div>
+
+      <div class="col-art">
+        <div class="artifact-card">
+          <div class="stage-top">
+            <span class="rubber-stamp">LAB_TOPOLOGY</span>
+            <span class="mono-id">NET-03</span>
+          </div>
+          <svg class="net-svg" viewBox="0 0 320 150" role="img" aria-label="Homelab and Cloud Topology Diagram">
+            <rect x="10" y="50" width="76" height="46" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <text x="48" y="71" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">EDGE</text>
+            <text x="48" y="85" text-anchor="middle" font-size="8" fill="currentColor">Cloudflare</text>
+
+            <line x1="86" y1="73" x2="122" y2="73" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/>
+
+            <rect x="122" y="45" width="80" height="56" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>
+            <text x="162" y="69" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">SERVER</text>
+            <text x="162" y="84" text-anchor="middle" font-size="8" fill="currentColor">Linux + Docker</text>
+
+            <line x1="202" y1="58" x2="234" y2="38" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="202" y1="88" x2="234" y2="108" stroke="currentColor" stroke-width="1.5"/>
+
+            <rect x="234" y="16" width="76" height="42" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <text x="272" y="35" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">AWS</text>
+            <text x="272" y="49" text-anchor="middle" font-size="8" fill="currentColor">Cloud</text>
+
+            <rect x="234" y="90" width="76" height="42" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <text x="272" y="109" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">LAN / IP</text>
+            <text x="272" y="123" text-anchor="middle" font-size="8" fill="currentColor">Homelab</text>
+          </svg>
+          <div class="sticker-row">
+            <span class="sticker tilt-l">AWS</span>
+            <span class="sticker">CLOUDFLARE</span>
+            <span class="sticker tilt-r">DOCKER</span>
+            <span class="sticker">IP_ROUTING</span>
+          </div>
         </div>
-      </details>
+      </div>
+    </section>
+
+    <!-- 04: Visual Artifact Left | Text Right (VICE VERSA) -->
+    <section id="security" class="split split-reverse">
+      <div class="col-art">
+        <div class="artifact-card stamp-board">
+          <div class="stage-top">
+            <span class="rubber-stamp stamp-accent">SECURITY_MINDSET</span>
+            <span class="mono-id">SEC-04</span>
+          </div>
+          <div class="stamp-grid">
+            <div class="badge-tile">
+              <strong>TATA GROUP</strong>
+              <span>Cybersecurity Analyst Simulation</span>
+            </div>
+            <div class="badge-tile">
+              <strong>DELOITTE AUSTRALIA</strong>
+              <span>Data Analytics Simulation</span>
+            </div>
+            <div class="badge-tile">
+              <strong>RBAC &amp; ACCESS</strong>
+              <span>Role-Permission Matrix Reviews</span>
+            </div>
+            <div class="badge-tile">
+              <strong>AUDIT &amp; ANOMALY</strong>
+              <span>Data Integrity &amp; Issue Triage</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-text">
+        <p class="section-num">04 / CYBERSECURITY &amp; ANALYTICS</p>
+        <h2>Security-Minded Analysis</h2>
+        <p class="sub">Simulations &bull; Access Control &bull; Anomaly Checks</p>
+        <ul class="clean-list">
+          <li><strong>Cybersecurity Analyst Simulation:</strong> Completed Tata Group simulation covering security analysis and structured documentation.</li>
+          <li><strong>Data Analytics Simulation:</strong> Completed Deloitte Australia simulation focused on anomaly awareness and data accuracy.</li>
+          <li><strong>Applied in Product Work:</strong> Reviewing role-permission boundaries, e-signature logs, and system failure traces across apps.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 05: Text Left | Visual Artifact Right -->
+    <section id="stack" class="split">
+      <div class="col-text">
+        <p class="section-num">05 / STACK &amp; BACKGROUND</p>
+        <h2>Full-Stack Foundations</h2>
+        <p class="sub">MSU Baroda BCA (2022&ndash;2025) &bull; Deepak Foundation</p>
+        <ul class="clean-list">
+          <li><strong>Languages &amp; Frameworks:</strong> Python, TypeScript, JavaScript, PHP / Laravel, Flask, React, Node.js, HTML / CSS.</li>
+          <li><strong>Databases &amp; Tools:</strong> MySQL, MongoDB, Git, GitHub, Jira / Sprint0, Excel.</li>
+          <li><strong>Prior Internship:</strong> Full Stack Developer / Laravel Intern at Deepak Foundation (Dec 2024 &ndash; Mar 2025) building dynamic forms &amp; reporting modules.</li>
+        </ul>
+      </div>
+
+      <div class="col-art">
+        <div class="artifact-card">
+          <div class="stage-top">
+            <span class="rubber-stamp">TECH_STICKERS</span>
+            <span class="mono-id">EDU + CODE</span>
+          </div>
+          <div class="sticker-wall">
+            <span class="sticker">PYTHON</span>
+            <span class="sticker tilt-l">TYPESCRIPT</span>
+            <span class="sticker tilt-r">JAVASCRIPT</span>
+            <span class="sticker">PHP / LARAVEL</span>
+            <span class="sticker tilt-r">FLASK</span>
+            <span class="sticker">REACT</span>
+            <span class="sticker tilt-l">NODE.JS</span>
+            <span class="sticker">MYSQL</span>
+            <span class="sticker tilt-r">MONGODB</span>
+            <span class="sticker">GIT / GITHUB</span>
+          </div>
+          <div class="edu-strip">
+            <span>BCA &mdash; MSU BARODA (2022&ndash;2025)</span>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -125,7 +280,9 @@
       <a href="https://github.com/Deady007" target="_blank" rel="noopener noreferrer">GITHUB</a>
       <a href="Viral_Parmar_Resume.pdf" download>RESUME.PDF</a>
     </nav>
-    <span class="meta">2026</span>
+    <span class="meta">VIRAL PARMAR &bull; 2026</span>
   </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
