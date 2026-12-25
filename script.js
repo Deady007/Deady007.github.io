@@ -308,7 +308,7 @@ function moveCompanionTo(el) {
     smoothScrollTo(targetY, 550);
   }
   companion.classList.add("active");
-  companion.style.transform = `translate3d(${Math.round(r.right + 4)}px, ${Math.round(r.top - 6)}px, 0)`;
+  companion.style.transform = `translate3d(${Math.round(r.right + 6)}px, ${Math.round(r.top - 16)}px, 0)`;
 }
 
 function getCharDelay(ch) {
@@ -327,7 +327,7 @@ function flyCompanionToSection(nextIdx, callback) {
   companion.classList.add("active", "flying");
   scrollToSection(nextIdx, () => {
     const r = firstChar.getBoundingClientRect();
-    companion.style.transform = `translate3d(${Math.round(r.left - 18)}px, ${Math.round(r.top - 6)}px, 0)`;
+    companion.style.transform = `translate3d(${Math.round(r.left - 36)}px, ${Math.round(r.top - 16)}px, 0)`;
     setTimeout(() => {
       companion.classList.remove("flying");
       if (callback) callback();

@@ -360,8 +360,8 @@ mark.hl {
   position: fixed;
   top: 0;
   left: 0;
-  width: 28px;
-  height: 28px;
+  width: 46px;
+  height: 46px;
   color: var(--accent);
   filter: drop-shadow(0 0 8px color-mix(in srgb, var(--accent) 70%, transparent));
   pointer-events: none;
