@@ -403,6 +403,24 @@ h3 {
   color: var(--muted);
 }
 
+.project-preview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.project-preview img {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  transition: transform 160ms ease;
+}
+
+.project-preview img:hover {
+  transform: translateY(-4px);
+}
+
 .footer {
   display: flex;
   justify-content: space-between;
