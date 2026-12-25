@@ -335,58 +335,130 @@ h3 {
   max-width: 52ch;
 }
 
-.wf-track {
+.wf-bar {
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px dashed var(--line);
 }
 
-.wf-step {
-  font-family: inherit;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  padding: 0.45rem 0.85rem;
-  border-radius: 999px;
-  border: 1px dashed var(--line);
-  background: transparent;
+.wf-bar .cycle-btn {
+  margin-left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.wf-status {
+  margin-left: auto;
+  font-size: 0.76rem;
   color: var(--muted);
-  cursor: pointer;
-  transition: border-color 150ms ease, color 150ms ease, transform 150ms ease;
 }
 
-.wf-step:hover {
-  border-color: var(--accent);
+.wf-map {
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+  padding: 0.5rem 0;
+}
+
+.wf-edges {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+#wf-paths path {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.75;
+  stroke-dasharray: 4 4;
+  transition: stroke 180ms ease;
+}
+
+#wf-paths path.lit {
+  stroke: var(--accent);
+  stroke-dasharray: none;
+}
+
+#wf-token {
+  fill: var(--accent);
+  opacity: 0;
+}
+
+#wf-token.show {
+  opacity: 1;
+}
+
+.wf-lvl {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+}
+
+.wf-branch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.wf-node {
+  font-family: inherit;
+  text-align: left;
+  width: min(320px, 100%);
+  padding: 0.7rem 0.95rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--c, var(--accent));
+  border-radius: 8px;
+  background: var(--bg);
   color: var(--text);
+  cursor: pointer;
+  display: grid;
+  gap: 0.15rem;
+  transition: transform 140ms ease, border-color 140ms ease;
+}
+
+.wf-branch .wf-node {
+  width: 100%;
+}
+
+.wf-node:hover,
+.wf-node.active {
+  border-color: var(--c, var(--accent));
   transform: translateY(-2px);
 }
 
-.wf-step.active {
-  border-style: solid;
-  border-color: var(--accent);
-  color: var(--accent);
+.n-code {
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: var(--c, var(--accent));
+  font-weight: 700;
 }
 
-.wf-link {
+.n-name {
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.n-out {
+  font-size: 0.76rem;
   color: var(--muted);
-  font-size: 0.85rem;
 }
 
-.wf-stage {
-  display: grid;
-  gap: 1rem;
-  padding-left: 1.25rem;
+.wf-inspector {
+  padding-left: 1.1rem;
   border-left: 2px solid var(--accent);
 }
 
-.wf-io p {
-  margin: 0.2rem 0 0;
-  font-size: 0.96rem;
-  color: var(--text);
-}
-
-.wf-out p {
+.wf-inspector p {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
   color: var(--muted);
 }
 

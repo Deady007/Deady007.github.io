@@ -66,52 +66,135 @@ tabBtns.forEach((btn) => {
   });
 });
 
-const wfSteps = [
+const wfNodesData = [
   {
-    input: "Voice dictation (Wispr Flow), raw call notes, or browser QA screenshots.",
-    action: "Extracts exact screen paths, record IDs, and project context automatically."
+    code: "IN-01 • CAPTURE",
+    text: "Voice dictation (Wispr Flow), raw call notes, or browser QA screenshots enter Atlas with exact screen paths and record IDs."
   },
   {
-    input: "Messy bug notes or meeting transcripts across ERP & ISO 17025 LIMS.",
-    action: "Shapes them into Tanvi-style BUG-01 cards and clean HTML stories for devs."
+    code: "CORE-02 • SHAPE",
+    text: "Atlas applies reusable PO skills to turn messy notes into Tanvi-style stories, acceptance criteria, and BUG-01 cards."
   },
   {
-    input: "Confirmed stories, follow-up pings, and daily progress.",
-    action: "Routes updates via MCP to Sprint0, Slack, Gmail, and Notion Daily Logs."
+    code: "MCP-A • SPRINT0",
+    text: "After your confirmation, clean HTML stories and bug batches are pushed directly to Sprint0 via MCP."
   },
   {
-    input: "End-of-day workspace state across Linux machines.",
-    action: "Redacts secrets, exports sessions to Git, and updates the Obsidian graph."
+    code: "MCP-B • NOTION & SLACK",
+    text: "Updates your Daily Logs database in Notion and drafts crisp, respectful Slack/email follow-ups."
+  },
+  {
+    code: "SYNC-04 • GIT + OBSIDIAN",
+    text: "Redacts secrets, exports session transcripts to Git, and keeps your Obsidian project graph synced across PCs."
   }
 ];
 
-let wfIndex = 0;
-const wfStage = document.getElementById("wf-stage");
-const wfBtns = document.querySelectorAll(".wf-step");
-const wfNext = document.getElementById("wf-next-btn");
+const wfLinks = [
+  [0, 1],
+  [1, 2],
+  [1, 3],
+  [2, 4],
+  [3, 4]
+];
 
-function renderWf(idx) {
-  wfIndex = idx;
-  const item = wfSteps[idx];
-  if (!wfStage || !item) return;
+const wfMap = document.getElementById("wf-map");
+const wfPaths = document.getElementById("wf-paths");
+const wfToken = document.getElementById("wf-token");
+const wfNodeEls = Array.from(document.querySelectorAll(".wf-node"));
+const wfInspector = document.getElementById("wf-inspector");
+const wfStatus = document.getElementById("wf-status");
+const wfRunBtn = document.getElementById("wf-run-btn");
+const wfResetBtn = document.getElementById("wf-reset-btn");
 
-  wfBtns.forEach((b, i) => b.classList.toggle("active", i === idx));
-  wfStage.innerHTML = `
-    <div class="wf-io">
-      <span class="mono-id">INPUT</span>
-      <p>${item.input}</p>
-    </div>
-    <div class="wf-io wf-out">
-      <span class="mono-id">ATLAS ACTION</span>
-      <p>${item.action}</p>
-    </div>
-  `;
+let pathEls = [];
+let running = false;
+
+function drawEdges() {
+  if (!wfMap || !wfPaths || wfNodeEls.length < 5) return;
+  const mr = wfMap.getBoundingClientRect();
+  wfPaths.innerHTML = "";
+  pathEls = wfLinks.map(([aIdx, bIdx]) => {
+    const a = wfNodeEls[aIdx].getBoundingClientRect();
+    const b = wfNodeEls[bIdx].getBoundingClientRect();
+    const x1 = a.left - mr.left + a.width / 2;
+    const y1 = a.bottom - mr.top;
+    const x2 = b.left - mr.left + b.width / 2;
+    const y2 = b.top - mr.top;
+    const dy = Math.max(18, (y2 - y1) * 0.5);
+    const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    p.setAttribute("d", `M ${x1} ${y1} C ${x1} ${y1 + dy}, ${x2} ${y2 - dy}, ${x2} ${y2}`);
+    wfPaths.appendChild(p);
+    return p;
+  });
 }
 
-wfBtns.forEach((btn) => {
-  btn.addEventListener("click", () => renderWf(Number(btn.dataset.wf)));
+function selectWfNode(idx) {
+  const item = wfNodesData[idx];
+  if (!item || !wfInspector) return;
+  wfNodeEls.forEach((el, i) => el.classList.toggle("active", i === idx));
+  wfInspector.innerHTML = `<span class="mono-id">${item.code}</span><p>${item.text}</p>`;
+}
+
+wfNodeEls.forEach((el) => {
+  el.addEventListener("click", () => {
+    if (running) return;
+    selectWfNode(Number(el.dataset.wf));
+  });
 });
 
-if (wfNext) {
-  wfNext.addEventListener("click", () => renderWf((wfIndex + 1) % wfSteps.length));
+function animateEdge(pathEl, ms = 420) {
+  return new Promise((resolve) => {
+    if (!pathEl || !wfToken) return resolve();
+    pathEl.classList.add("lit");
+    wfToken.classList.add("show");
+    const len = pathEl.getTotalLength();
+    const start = performance.now();
+    function frame(now) {
+      if (!running) return resolve();
+      const t = Math.min(1, (now - start) / ms);
+      const pt = pathEl.getPointAtLength(len * t);
+      wfToken.setAttribute("cx", pt.x);
+      wfToken.setAttribute("cy", pt.y);
+      if (t < 1) requestAnimationFrame(frame);
+      else resolve();
+    }
+    requestAnimationFrame(frame);
+  });
 }
+
+async function runFlow() {
+  if (running) return;
+  running = true;
+  drawEdges();
+  pathEls.forEach((p) => p.classList.remove("lit"));
+  const order = [0, 1, 2, 3, 4];
+  const edgeMap = [null, 0, 1, 2, 3];
+
+  for (let s = 0; s < order.length; s++) {
+    if (!running) break;
+    const idx = order[s];
+    if (edgeMap[s] !== null) await animateEdge(pathEls[edgeMap[s]]);
+    if (idx === 4 && pathEls[4]) pathEls[4].classList.add("lit");
+    selectWfNode(idx);
+    if (wfStatus) wfStatus.textContent = `RUNNING • ${wfNodesData[idx].code}`;
+    await new Promise((r) => setTimeout(r, 420));
+  }
+  if (wfToken) wfToken.classList.remove("show");
+  if (wfStatus && running) wfStatus.textContent = "SYNCED • all tools updated";
+  running = false;
+}
+
+if (wfRunBtn) wfRunBtn.addEventListener("click", runFlow);
+if (wfResetBtn) {
+  wfResetBtn.addEventListener("click", () => {
+    running = false;
+    pathEls.forEach((p) => p.classList.remove("lit"));
+    if (wfToken) wfToken.classList.remove("show");
+    selectWfNode(0);
+    if (wfStatus) wfStatus.textContent = "IDLE • click a node or Run Flow";
+  });
+}
+
+window.addEventListener("resize", drawEdges);
+window.addEventListener("load", drawEdges);
+drawEdges();

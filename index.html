@@ -111,42 +111,63 @@
       </div>
     </section>
 
-    <!-- 02: Interactive Workflow Artifact Left | Text Right -->
+    <!-- 02: Interactive SVG Node-Flow Artifact Left | Text Right -->
     <section id="ai" class="split split-reverse">
       <div class="col-art art-free">
-        <div class="open-object workflow-artifact" id="atlas-workflow">
-          <div class="stage-top">
-            <span class="rubber-stamp stamp-accent">INTERACTIVE_WORKFLOW</span>
-            <button type="button" class="cycle-btn" id="wf-next-btn">STEP &rarr;</button>
+        <div class="open-object wf-board" id="atlas-workflow">
+          <div class="wf-bar">
+            <button type="button" class="cycle-btn" id="wf-run-btn"><span class="dot"></span> RUN FLOW</button>
+            <button type="button" class="tab-btn" id="wf-reset-btn">RESET</button>
+            <span class="wf-status" id="wf-status">IDLE &bull; click a node or Run Flow</span>
           </div>
 
-          <div class="wf-track" role="tablist" aria-label="Atlas Workflow Steps">
-            <button type="button" class="wf-step active" data-wf="0">01.CAPTURE</button>
-            <span class="wf-link" aria-hidden="true">&rarr;</span>
-            <button type="button" class="wf-step" data-wf="1">02.SHAPE</button>
-            <span class="wf-link" aria-hidden="true">&rarr;</span>
-            <button type="button" class="wf-step" data-wf="2">03.ROUTE</button>
-            <span class="wf-link" aria-hidden="true">&rarr;</span>
-            <button type="button" class="wf-step" data-wf="3">04.SYNC</button>
-          </div>
+          <div class="wf-map" id="wf-map">
+            <svg class="wf-edges" id="wf-edges" aria-hidden="true">
+              <g id="wf-paths"></g>
+              <circle id="wf-token" r="5"></circle>
+            </svg>
 
-          <div class="wf-stage" id="wf-stage">
-            <div class="wf-io">
-              <span class="mono-id">INPUT</span>
-              <p>Voice dictation (Wispr Flow), raw call notes, or browser QA screenshots.</p>
+            <div class="wf-lvl">
+              <button type="button" class="wf-node active" style="--c:#22c55e" data-wf="0">
+                <span class="n-code">IN-01</span>
+                <span class="n-name">Voice &amp; QA Capture</span>
+                <span class="n-out">Wispr Flow &bull; Call Notes &bull; Screenshots</span>
+              </button>
             </div>
-            <div class="wf-io wf-out">
-              <span class="mono-id">ATLAS ACTION</span>
-              <p>Extracts exact screen paths, record IDs, and project context automatically.</p>
+
+            <div class="wf-lvl">
+              <button type="button" class="wf-node" style="--c:var(--accent)" data-wf="1">
+                <span class="n-code">CORE-02</span>
+                <span class="n-name">Atlas Copilot + Skills</span>
+                <span class="n-out">shapes Tanvi-style stories &amp; BUG-01 cards</span>
+              </button>
+            </div>
+
+            <div class="wf-lvl wf-branch">
+              <button type="button" class="wf-node" style="--c:#f59e0b" data-wf="2">
+                <span class="n-code">MCP-A</span>
+                <span class="n-name">Sprint0</span>
+                <span class="n-out">HTML stories &amp; triage</span>
+              </button>
+              <button type="button" class="wf-node" style="--c:#a855f7" data-wf="3">
+                <span class="n-code">MCP-B</span>
+                <span class="n-name">Notion &amp; Slack</span>
+                <span class="n-out">Daily Logs &amp; drafts</span>
+              </button>
+            </div>
+
+            <div class="wf-lvl">
+              <button type="button" class="wf-node" style="--c:#06b6d4" data-wf="4">
+                <span class="n-code">SYNC-04</span>
+                <span class="n-name">Git + Obsidian Graph</span>
+                <span class="n-out">secret-redacted cross-PC memory</span>
+              </button>
             </div>
           </div>
 
-          <div class="node-grid">
-            <span class="sticker">SPRINT0</span>
-            <span class="sticker tilt-l">NOTION</span>
-            <span class="sticker tilt-r">SLACK</span>
-            <span class="sticker">GMAIL</span>
-            <span class="sticker tilt-l">OBSIDIAN</span>
+          <div class="wf-inspector" id="wf-inspector">
+            <span class="mono-id">IN-01 &bull; CAPTURE</span>
+            <p>Voice dictation (Wispr Flow), raw call notes, or browser QA screenshots enter Atlas with exact screen paths and record IDs.</p>
           </div>
         </div>
       </div>
