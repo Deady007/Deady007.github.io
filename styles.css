@@ -329,18 +329,16 @@ mark.hl {
 .story-line .c {
   display: inline-block;
   opacity: 0;
-  clip-path: inset(0 100% 0 0);
-  transform: translateY(2px);
+  transform: translate3d(0, 6px, 0);
+  will-change: opacity, transform;
   transition:
-    opacity 220ms ease,
-    clip-path 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 220ms ease;
+    opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .story-line .c.on {
   opacity: 1;
-  clip-path: inset(0 0 0 0);
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0);
 }
 
 .story-line mark.hl {
@@ -355,7 +353,7 @@ mark.hl {
   transition: background-color 280ms ease;
 }
 
-/* Pixelated Pet Companion */
+/* Pixelated Pet Companion — driven by 60/120fps rAF compositor transform */
 .companion {
   position: fixed;
   top: 0;
@@ -367,30 +365,22 @@ mark.hl {
   pointer-events: none;
   z-index: 40;
   opacity: 0;
-  transition: transform 85ms linear, opacity 220ms ease, filter 250ms ease;
+  will-change: transform, opacity;
+  transition: opacity 220ms ease;
 }
 
 .companion svg {
-  animation: pet-hop 380ms steps(2) infinite;
-  transition: transform 300ms ease;
+  will-change: transform;
+  animation: pet-hop 420ms ease-in-out infinite;
 }
 
 .companion.active {
   opacity: 1;
 }
 
-.companion.flying {
-  transition: transform 950ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
-  filter: drop-shadow(0 0 14px var(--accent));
-}
-
-.companion.flying svg {
-  transform: scale(1.25) rotate(-12deg);
-}
-
 @keyframes pet-hop {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-3px); }
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -4px, 0); }
 }
 
 /* Sequential Chapter Locking until previous chapter finishes typing once */

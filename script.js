@@ -300,22 +300,45 @@ document.querySelectorAll(".story-line").forEach((p) => {
   Array.from(p.childNodes).forEach(wrapChars);
 });
 
-function moveCompanionTo(el) {
-  if (!companion || !el) return;
+// 60+ FPS VSync Storyteller & Companion Spring Loop
+let petX = window.innerWidth * 0.5;
+let petY = window.innerHeight * 0.4;
+let targetPetDocX = petX;
+let targetPetDocY = petY;
+let petActive = false;
+let lastFrameT = performance.now();
+
+function setCompanionTarget(el) {
+  if (!el) return;
   const r = el.getBoundingClientRect();
+  targetPetDocX = r.right + 6;
+  targetPetDocY = r.top + window.scrollY - 16;
   if (!autoScrolling && (r.top < 84 || r.bottom > window.innerHeight - 64)) {
     const targetY = Math.max(0, Math.min(getMaxAllowedY(), window.scrollY + r.top - window.innerHeight * 0.42));
     smoothScrollTo(targetY, 550);
   }
-  companion.classList.add("active");
-  companion.style.transform = `translate3d(${Math.round(r.right + 6)}px, ${Math.round(r.top - 16)}px, 0)`;
 }
 
 function getCharDelay(ch) {
-  if (/[.!?—]/.test(ch)) return 320;
-  if (/[,;:]/.test(ch)) return 190;
-  return 58;
+  if (/[.!?—]/.test(ch)) return 310;
+  if (/[,;:]/.test(ch)) return 185;
+  return 54;
 }
+
+function petLoop(now) {
+  const dt = Math.min(0.05, (now - lastFrameT) / 1000);
+  lastFrameT = now;
+
+  if (companion && petActive) {
+    const targetViewY = targetPetDocY - window.scrollY;
+    const ease = 1 - Math.exp(-16 * dt); // Frame-rate independent smooth 60/120fps spring
+    petX += (targetPetDocX - petX) * ease;
+    petY += (targetViewY - petY) * ease;
+    companion.style.transform = `translate3d(${petX.toFixed(1)}px, ${petY.toFixed(1)}px, 0)`;
+  }
+  requestAnimationFrame(petLoop);
+}
+requestAnimationFrame(petLoop);
 
 function flyCompanionToSection(nextIdx, callback) {
   const sec = sections[nextIdx];
@@ -324,17 +347,21 @@ function flyCompanionToSection(nextIdx, callback) {
     scrollToSection(nextIdx, callback);
     return;
   }
-  companion.classList.add("active", "flying");
+  petActive = true;
+  companion.classList.add("active");
+
+  // Compute exact destination coordinates in document space once
+  const r = firstChar.getBoundingClientRect();
+  const destX = r.left - 34;
+  const destDocY = r.top + window.scrollY - 16;
+
+  // Swoop target immediately while page smoothly scrolls; spring handles 60/120fps arc
+  targetPetDocX = destX;
+  targetPetDocY = destDocY;
+
   scrollToSection(nextIdx, () => {
-    const r = firstChar.getBoundingClientRect();
-    companion.style.transform = `translate3d(${Math.round(r.left - 36)}px, ${Math.round(r.top - 16)}px, 0)`;
-    setTimeout(() => {
-      companion.classList.remove("flying");
-      if (callback) callback();
-    }, 320);
+    if (callback) callback();
   });
-  const goingRight = firstChar.getBoundingClientRect().left > window.innerWidth * 0.4;
-  companion.style.transform = `translate3d(${goingRight ? Math.round(window.innerWidth * 0.52) : Math.round(window.innerWidth * 0.25)}px, ${Math.round(window.innerHeight * 0.36)}px, 0)`;
 }
 
 function typeChapter(secIdx) {
@@ -352,38 +379,51 @@ function typeChapter(secIdx) {
   }
 
   let cIdx = 0;
-  clearTimeout(typingTimer);
-
-  function step() {
-    if (cIdx >= chars.length) {
-      typedDone.add(secIdx);
-      activeTypingIdx = null;
-      unlockedUpTo = Math.max(unlockedUpTo, secIdx + 1);
-      applyLocks();
-      if (secIdx + 1 < sections.length) {
-        setTimeout(() => {
-          flyCompanionToSection(secIdx + 1, () => typeChapter(secIdx + 1));
-        }, 900);
-      } else {
-        setTimeout(() => {
-          if (companion) companion.classList.remove("active");
-        }, 600);
-      }
-      return;
+  let nextAt = performance.now() + (autoScrolling ? 450 : 250);
+  petActive = true;
+  if (companion) {
+    const firstRect = chars[0].getBoundingClientRect();
+    if (!companion.classList.contains("active")) {
+      petX = firstRect.left - 32;
+      petY = firstRect.top - 16;
+      companion.classList.add("active");
     }
-    const chEl = chars[cIdx];
-    chEl.classList.add("on");
-    const wordParent = chEl.closest(".word-wrap");
-    if (wordParent && wordParent.parentElement?.classList.contains("hl") && chEl === wordParent.lastElementChild) {
-      wordParent.classList.add("lit");
-    }
-    moveCompanionTo(chEl);
-    const wait = getCharDelay(chEl.textContent);
-    cIdx++;
-    typingTimer = setTimeout(step, wait);
   }
 
-  typingTimer = setTimeout(step, autoScrolling ? 650 : 350);
+  function frame(now) {
+    if (activeTypingIdx !== secIdx) return;
+    if (now >= nextAt) {
+      if (cIdx >= chars.length) {
+        typedDone.add(secIdx);
+        activeTypingIdx = null;
+        unlockedUpTo = Math.max(unlockedUpTo, secIdx + 1);
+        applyLocks();
+        if (secIdx + 1 < sections.length) {
+          setTimeout(() => {
+            flyCompanionToSection(secIdx + 1, () => typeChapter(secIdx + 1));
+          }, 850);
+        } else {
+          setTimeout(() => {
+            petActive = false;
+            if (companion) companion.classList.remove("active");
+          }, 600);
+        }
+        return;
+      }
+      const chEl = chars[cIdx];
+      chEl.classList.add("on");
+      const wordParent = chEl.closest(".word-wrap");
+      if (wordParent && wordParent.parentElement?.classList.contains("hl") && chEl === wordParent.lastElementChild) {
+        wordParent.classList.add("lit");
+      }
+      setCompanionTarget(chEl);
+      nextAt = now + getCharDelay(chEl.textContent);
+      cIdx++;
+    }
+    requestAnimationFrame(frame);
+  }
+
+  requestAnimationFrame(frame);
 }
 
 function getMaxAllowedY() {
