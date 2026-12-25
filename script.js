@@ -206,7 +206,25 @@ function updateHud(activeIdx) {
   }
 }
 
-// Word-by-word Storyteller Splitter
+// Word-by-word Slow Typewriter + Flying Companion + Sequential Chapter Unlock
+const companion = document.getElementById("companion");
+const typedDone = new Set([0]); // Cover (0) is already unlocked
+let unlockedUpTo = 1; // Intro (1) starts unlocked
+let typingTimer = null;
+
+function applyLocks() {
+  sections.forEach((sec, i) => {
+    if (i === 0) return;
+    if (i <= unlockedUpTo) {
+      sec.classList.remove("chapter-locked");
+      sec.classList.add("chapter-unlocked");
+    } else {
+      sec.classList.add("chapter-locked");
+      sec.classList.remove("chapter-unlocked");
+    }
+  });
+}
+
 document.querySelectorAll(".story-line").forEach((p) => {
   const wrapWords = (node) => {
     if (node.nodeType === Node.TEXT_NODE) {
@@ -230,16 +248,56 @@ document.querySelectorAll(".story-line").forEach((p) => {
   Array.from(p.childNodes).forEach(wrapWords);
 });
 
+function moveCompanionTo(el) {
+  if (!companion || !el) return;
+  const r = el.getBoundingClientRect();
+  if (r.top < 0 || r.bottom > window.innerHeight) {
+    companion.classList.remove("active");
+    return;
+  }
+  companion.classList.add("active");
+  companion.style.transform = `translate3d(${Math.round(r.right + 4)}px, ${Math.round(r.top + 2)}px, 0)`;
+}
+
+function typeChapter(secIdx) {
+  const sec = sections[secIdx];
+  if (!sec || typedDone.has(secIdx)) return;
+  const words = Array.from(sec.querySelectorAll(".story-line .w"));
+  if (words.length === 0) {
+    typedDone.add(secIdx);
+    unlockedUpTo = Math.max(unlockedUpTo, secIdx + 1);
+    applyLocks();
+    return;
+  }
+
+  let wIdx = 0;
+  clearInterval(typingTimer);
+  typingTimer = setInterval(() => {
+    if (wIdx >= words.length) {
+      clearInterval(typingTimer);
+      typedDone.add(secIdx);
+      unlockedUpTo = Math.max(unlockedUpTo, secIdx + 1);
+      applyLocks();
+      if (companion) companion.classList.remove("active");
+      return;
+    }
+    const w = words[wIdx];
+    w.classList.add("on");
+    moveCompanionTo(w);
+    wIdx++;
+  }, 85);
+}
+
+applyLocks();
+
 const revealObs = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (entry.isIntersecting) {
-      entry.target.classList.add("revealed");
       const idx = sections.indexOf(entry.target);
+      if (idx > unlockedUpTo) return;
+      entry.target.classList.add("revealed");
       if (idx >= 0) updateHud(idx);
-      const words = entry.target.querySelectorAll(".story-line .w:not(.on)");
-      words.forEach((w, i) => {
-        setTimeout(() => w.classList.add("on"), i * 32);
-      });
+      if (idx >= 1 && !typedDone.has(idx)) typeChapter(idx);
     }
   });
 }, { threshold: 0.28 });
@@ -276,7 +334,7 @@ document.addEventListener("keydown", (e) => {
     if (e.key === "Enter" && (tag === "BUTTON" || tag === "A")) return;
     e.preventDefault();
     const cur = getCurrentSectionIndex();
-    const next = Math.min(sections.length - 1, cur + 1);
+    const next = Math.min(unlockedUpTo, sections.length - 1, cur + 1);
     sections[next]?.scrollIntoView({ behavior: "smooth" });
   } else if (e.key === "ArrowUp" || e.key === "PageUp") {
     e.preventDefault();
