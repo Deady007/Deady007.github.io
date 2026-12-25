@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Viral Parmar — Cinema Mode</title>
+  <meta name="description" content="Scroll-driven 360-frame cinematic journey through Viral Parmar's Product, AI MCP, Homelab, and Security universes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="cinema.css">
+</head>
+<body>
+  <header class="cine-bar">
+    <a class="brand" href="index.html">VIRAL PARMAR</a>
+    <div class="cine-meta">
+      <span id="scene-badge">UNIVERSE 00 // ORIGIN</span>
+      <span class="sep">&bull;</span>
+      <span id="frame-counter">FRAME 000 / 360</span>
+    </div>
+    <div class="cine-actions">
+      <button type="button" id="play-btn" class="cine-btn">&#9654; PLAY</button>
+      <a class="cine-link" href="index.html">STANDARD VIEW</a>
+    </div>
+  </header>
+
+  <!-- Tall Scroll Track driving 360 continuous canvas frames -->
+  <div class="scroll-track" id="scroll-track">
+    <div class="stage-pin">
+      <canvas id="cinema-canvas" aria-label="Interactive 3D frame animation canvas"></canvas>
+
+      <!-- Kinetic Typographic Story Overlays synced to Frame Windows -->
+      <div class="hud-story" id="hud-story">
+        <p class="story-kicker" id="story-kicker">UNIVERSE 00 / ORIGIN</p>
+        <h1 class="story-title" id="story-title">VIRAL PARMAR</h1>
+        <p class="story-copy" id="story-copy">PO / BA @ Fiscal Ox &bull; BCA MSU Baroda &rsquo;25 &bull; Scroll or press PLAY to dive through every universe.</p>
+        <div class="story-tags" id="story-tags"></div>
+        <div class="story-cta hidden" id="story-cta">
+          <a class="cine-btn" href="https://deady007.github.io/sprint0-mobile/" target="_blank" rel="noopener noreferrer">SPRINT0 MOBILE &rarr;</a>
+          <a class="cine-link" href="Viral_Parmar_Resume.pdf" download>RESUME.PDF</a>
+          <a class="cine-link" href="https://www.linkedin.com/in/parmar-viral-13m711/" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+          <a class="cine-link" href="https://github.com/Deady007" target="_blank" rel="noopener noreferrer">GITHUB</a>
+        </div>
+      </div>
+
+      <!-- Bottom Video Timeline Scrubber -->
+      <footer class="timeline-bar">
+        <button type="button" class="tl-step" data-frame="0">00.ORIGIN</button>
+        <button type="button" class="tl-step" data-frame="72">01.PRODUCT</button>
+        <button type="button" class="tl-step" data-frame="144">02.ATLAS_MCP</button>
+        <button type="button" class="tl-step" data-frame="216">03.HOMELAB</button>
+        <button type="button" class="tl-step" data-frame="288">04.SECURITY</button>
+        <button type="button" class="tl-step" data-frame="345">05.PROJECTS</button>
+        <input type="range" id="scrubber" min="0" max="360" value="0" aria-label="Scrub animation frames">
+      </footer>
+    </div>
+  </div>
+
+  <script src="cinema.js"></script>
+</body>
+</html>
