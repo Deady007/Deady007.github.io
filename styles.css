@@ -376,11 +376,12 @@ h2 {
 
 .stamp-seal {
   color: var(--accent);
-  animation: ring-spin 30s linear infinite;
+  transform: rotate(-8deg);
+  transition: transform 220ms ease;
 }
 
 .hero-object:hover .stamp-seal {
-  animation-duration: 8s;
+  transform: rotate(8deg) scale(1.06);
 }
 
 .live-tag {
@@ -904,7 +905,11 @@ h2 {
   border-radius: 999px;
   border: 2px solid var(--accent);
   border-top-color: transparent;
-  animation: ring-spin 4s linear infinite;
+  transition: transform 400ms ease;
+}
+
+.wire-frame:hover .wire-ring::before {
+  transform: rotate(180deg);
 }
 
 .wire-cols {
