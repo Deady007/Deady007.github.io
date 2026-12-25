@@ -65,3 +65,53 @@ tabBtns.forEach((btn) => {
     `;
   });
 });
+
+const wfSteps = [
+  {
+    input: "Voice dictation (Wispr Flow), raw call notes, or browser QA screenshots.",
+    action: "Extracts exact screen paths, record IDs, and project context automatically."
+  },
+  {
+    input: "Messy bug notes or meeting transcripts across ERP & ISO 17025 LIMS.",
+    action: "Shapes them into Tanvi-style BUG-01 cards and clean HTML stories for devs."
+  },
+  {
+    input: "Confirmed stories, follow-up pings, and daily progress.",
+    action: "Routes updates via MCP to Sprint0, Slack, Gmail, and Notion Daily Logs."
+  },
+  {
+    input: "End-of-day workspace state across Linux machines.",
+    action: "Redacts secrets, exports sessions to Git, and updates the Obsidian graph."
+  }
+];
+
+let wfIndex = 0;
+const wfStage = document.getElementById("wf-stage");
+const wfBtns = document.querySelectorAll(".wf-step");
+const wfNext = document.getElementById("wf-next-btn");
+
+function renderWf(idx) {
+  wfIndex = idx;
+  const item = wfSteps[idx];
+  if (!wfStage || !item) return;
+
+  wfBtns.forEach((b, i) => b.classList.toggle("active", i === idx));
+  wfStage.innerHTML = `
+    <div class="wf-io">
+      <span class="mono-id">INPUT</span>
+      <p>${item.input}</p>
+    </div>
+    <div class="wf-io wf-out">
+      <span class="mono-id">ATLAS ACTION</span>
+      <p>${item.action}</p>
+    </div>
+  `;
+}
+
+wfBtns.forEach((btn) => {
+  btn.addEventListener("click", () => renderWf(Number(btn.dataset.wf)));
+});
+
+if (wfNext) {
+  wfNext.addEventListener("click", () => renderWf((wfIndex + 1) % wfSteps.length));
+}

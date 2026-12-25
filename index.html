@@ -111,26 +111,42 @@
       </div>
     </section>
 
-    <!-- 02: Borderless Constellation Diagram Left | Text Right -->
+    <!-- 02: Interactive Workflow Artifact Left | Text Right -->
     <section id="ai" class="split split-reverse">
       <div class="col-art art-free">
-        <div class="open-object pipeline-object">
+        <div class="open-object workflow-artifact" id="atlas-workflow">
           <div class="stage-top">
-            <span class="rubber-stamp stamp-accent">ATLAS_WORKFLOW</span>
-            <span class="mono-id">MCP + SKILLS</span>
+            <span class="rubber-stamp stamp-accent">INTERACTIVE_WORKFLOW</span>
+            <button type="button" class="cycle-btn" id="wf-next-btn">STEP &rarr;</button>
           </div>
-          <div class="pipeline-diagram">
-            <div class="float-node">VOICE / NOTES <span>&mdash; Wispr Flow</span></div>
-            <div class="arrow">&darr;</div>
-            <div class="float-node float-core">ATLAS COPILOT <span>&mdash; Linux + Skills + Git Sync</span></div>
-            <div class="arrow">&darr;</div>
-            <div class="node-grid">
-              <span class="sticker">SPRINT0</span>
-              <span class="sticker tilt-l">NOTION</span>
-              <span class="sticker tilt-r">SLACK</span>
-              <span class="sticker">GMAIL</span>
-              <span class="sticker tilt-l">OBSIDIAN</span>
+
+          <div class="wf-track" role="tablist" aria-label="Atlas Workflow Steps">
+            <button type="button" class="wf-step active" data-wf="0">01.CAPTURE</button>
+            <span class="wf-link" aria-hidden="true">&rarr;</span>
+            <button type="button" class="wf-step" data-wf="1">02.SHAPE</button>
+            <span class="wf-link" aria-hidden="true">&rarr;</span>
+            <button type="button" class="wf-step" data-wf="2">03.ROUTE</button>
+            <span class="wf-link" aria-hidden="true">&rarr;</span>
+            <button type="button" class="wf-step" data-wf="3">04.SYNC</button>
+          </div>
+
+          <div class="wf-stage" id="wf-stage">
+            <div class="wf-io">
+              <span class="mono-id">INPUT</span>
+              <p>Voice dictation (Wispr Flow), raw call notes, or browser QA screenshots.</p>
             </div>
+            <div class="wf-io wf-out">
+              <span class="mono-id">ATLAS ACTION</span>
+              <p>Extracts exact screen paths, record IDs, and project context automatically.</p>
+            </div>
+          </div>
+
+          <div class="node-grid">
+            <span class="sticker">SPRINT0</span>
+            <span class="sticker tilt-l">NOTION</span>
+            <span class="sticker tilt-r">SLACK</span>
+            <span class="sticker">GMAIL</span>
+            <span class="sticker tilt-l">OBSIDIAN</span>
           </div>
         </div>
       </div>

@@ -335,32 +335,59 @@ h3 {
   max-width: 52ch;
 }
 
-.pipeline-diagram {
-  display: grid;
-  gap: 0.9rem;
-  text-align: left;
+.wf-track {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
-.float-node {
-  padding: 0.9rem 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 1.05rem;
+.wf-step {
+  font-family: inherit;
+  font-size: 0.8rem;
   font-weight: 700;
-}
-
-.float-node span {
-  font-weight: 400;
+  letter-spacing: 0.05em;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  border: 1px dashed var(--line);
+  background: transparent;
   color: var(--muted);
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease, transform 150ms ease;
 }
 
-.float-core {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
+.wf-step:hover {
+  border-color: var(--accent);
+  color: var(--text);
+  transform: translateY(-2px);
 }
 
-.arrow {
+.wf-step.active {
+  border-style: solid;
+  border-color: var(--accent);
   color: var(--accent);
-  font-size: 1.1rem;
+}
+
+.wf-link {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.wf-stage {
+  display: grid;
+  gap: 1rem;
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--accent);
+}
+
+.wf-io p {
+  margin: 0.2rem 0 0;
+  font-size: 0.96rem;
+  color: var(--text);
+}
+
+.wf-out p {
+  color: var(--muted);
 }
 
 .net-svg {
