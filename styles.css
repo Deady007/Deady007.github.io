@@ -403,22 +403,69 @@ h3 {
   color: var(--muted);
 }
 
-.project-preview {
+.wireframe-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.25rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
 }
 
-.project-preview img {
-  width: 100%;
-  height: auto;
-  border-radius: 14px;
-  border: 1px solid var(--line);
-  transition: transform 160ms ease;
+.wire-frame {
+  padding: 0.9rem;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  display: grid;
+  gap: 0.65rem;
+  transition: border-color 160ms ease, transform 160ms ease;
 }
 
-.project-preview img:hover {
+.wire-frame:hover {
+  border-color: var(--accent);
   transform: translateY(-4px);
+}
+
+.wire-bar {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+}
+
+.wire-kpi {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.wire-ring {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 2px solid var(--accent);
+  display: grid;
+  place-items: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.wire-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.3rem;
+  height: 36px;
+}
+
+.wire-cols span {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.wire-line {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.wire-line.short {
+  width: 65%;
 }
 
 .footer {
