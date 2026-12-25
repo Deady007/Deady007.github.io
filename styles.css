@@ -468,7 +468,8 @@ h2 {
   stroke: var(--line);
   stroke-width: 1.5;
   stroke-dasharray: 6 6;
-  transform-origin: 210px 120px;
+  transform-box: fill-box;
+  transform-origin: center;
   animation: ring-spin 24s linear infinite;
 }
 
@@ -487,11 +488,15 @@ h2 {
 
 .vec-node {
   fill: var(--accent);
+  transform-box: fill-box;
+  transform-origin: center;
   animation: pulse-dot 2.2s ease-in-out infinite;
 }
 
 .vec-pulse {
   fill: var(--accent);
+  transform-box: fill-box;
+  transform-origin: center;
   animation: pulse-dot 1.8s ease-in-out infinite;
 }
 
