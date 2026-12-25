@@ -273,7 +273,7 @@ function applyLocks() {
 }
 
 document.querySelectorAll(".story-line").forEach((p) => {
-  const wrapWords = (node) => {
+  const wrapChars = (node) => {
     if (node.nodeType === Node.TEXT_NODE) {
       const frag = document.createDocumentFragment();
       node.textContent.split(/(\s+)/).forEach((part) => {
@@ -281,18 +281,23 @@ document.querySelectorAll(".story-line").forEach((p) => {
         if (/^\s+$/.test(part)) {
           frag.appendChild(document.createTextNode(part));
         } else {
-          const sp = document.createElement("span");
-          sp.className = "w";
-          sp.textContent = part;
-          frag.appendChild(sp);
+          const wWrap = document.createElement("span");
+          wWrap.className = "word-wrap";
+          for (const ch of part) {
+            const sp = document.createElement("span");
+            sp.className = "c";
+            sp.textContent = ch;
+            wWrap.appendChild(sp);
+          }
+          frag.appendChild(wWrap);
         }
       });
       node.replaceWith(frag);
     } else if (node.nodeType === Node.ELEMENT_NODE) {
-      Array.from(node.childNodes).forEach(wrapWords);
+      Array.from(node.childNodes).forEach(wrapChars);
     }
   };
-  Array.from(p.childNodes).forEach(wrapWords);
+  Array.from(p.childNodes).forEach(wrapChars);
 });
 
 function moveCompanionTo(el) {
@@ -303,36 +308,32 @@ function moveCompanionTo(el) {
     smoothScrollTo(targetY, 550);
   }
   companion.classList.add("active");
-  companion.style.transform = `translate3d(${Math.round(r.right + 8)}px, ${Math.round(r.top - 5)}px, 0)`;
+  companion.style.transform = `translate3d(${Math.round(r.right + 4)}px, ${Math.round(r.top - 6)}px, 0)`;
 }
 
-function getWordDelay(text) {
-  const t = (text || "").trim();
-  if (/[.!?—]$/.test(t)) return 640;
-  if (/[,;:]$/.test(t)) return 450;
-  return 320;
+function getCharDelay(ch) {
+  if (/[.!?—]/.test(ch)) return 320;
+  if (/[,;:]/.test(ch)) return 190;
+  return 58;
 }
 
 function flyCompanionToSection(nextIdx, callback) {
   const sec = sections[nextIdx];
-  const firstWord = sec?.querySelector(".story-line .w");
-  if (!sec || !companion || !firstWord) {
+  const firstChar = sec?.querySelector(".story-line .c");
+  if (!sec || !companion || !firstChar) {
     scrollToSection(nextIdx, callback);
     return;
   }
-  // Lift pen/pet and arc smoothly across viewport while page scrolls to next section
   companion.classList.add("active", "flying");
   scrollToSection(nextIdx, () => {
-    const r = firstWord.getBoundingClientRect();
-    companion.style.transform = `translate3d(${Math.round(r.left - 24)}px, ${Math.round(r.top - 8)}px, 0)`;
+    const r = firstChar.getBoundingClientRect();
+    companion.style.transform = `translate3d(${Math.round(r.left - 18)}px, ${Math.round(r.top - 6)}px, 0)`;
     setTimeout(() => {
       companion.classList.remove("flying");
       if (callback) callback();
     }, 320);
   });
-  // Mid-flight waypoint right away so the pen visibly swoops across left/right
-  const secRect = sec.getBoundingClientRect();
-  const goingRight = firstWord.getBoundingClientRect().left > window.innerWidth * 0.4;
+  const goingRight = firstChar.getBoundingClientRect().left > window.innerWidth * 0.4;
   companion.style.transform = `translate3d(${goingRight ? Math.round(window.innerWidth * 0.52) : Math.round(window.innerWidth * 0.25)}px, ${Math.round(window.innerHeight * 0.36)}px, 0)`;
 }
 
@@ -341,8 +342,8 @@ function typeChapter(secIdx) {
   if (!sec || typedDone.has(secIdx) || activeTypingIdx === secIdx) return;
   activeTypingIdx = secIdx;
 
-  const words = Array.from(sec.querySelectorAll(".story-line .w"));
-  if (words.length === 0) {
+  const chars = Array.from(sec.querySelectorAll(".story-line .c"));
+  if (chars.length === 0) {
     typedDone.add(secIdx);
     activeTypingIdx = null;
     unlockedUpTo = Math.max(unlockedUpTo, secIdx + 1);
@@ -350,11 +351,11 @@ function typeChapter(secIdx) {
     return;
   }
 
-  let wIdx = 0;
+  let cIdx = 0;
   clearTimeout(typingTimer);
 
   function step() {
-    if (wIdx >= words.length) {
+    if (cIdx >= chars.length) {
       typedDone.add(secIdx);
       activeTypingIdx = null;
       unlockedUpTo = Math.max(unlockedUpTo, secIdx + 1);
@@ -370,15 +371,18 @@ function typeChapter(secIdx) {
       }
       return;
     }
-    const w = words[wIdx];
-    w.classList.add("on");
-    moveCompanionTo(w);
-    const wait = getWordDelay(w.textContent);
-    wIdx++;
+    const chEl = chars[cIdx];
+    chEl.classList.add("on");
+    const wordParent = chEl.closest(".word-wrap");
+    if (wordParent && wordParent.parentElement?.classList.contains("hl") && chEl === wordParent.lastElementChild) {
+      wordParent.classList.add("lit");
+    }
+    moveCompanionTo(chEl);
+    const wait = getCharDelay(chEl.textContent);
+    cIdx++;
     typingTimer = setTimeout(step, wait);
   }
 
-  // Only start typing after smooth scroll settles
   typingTimer = setTimeout(step, autoScrolling ? 650 : 350);
 }
 
