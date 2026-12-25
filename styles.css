@@ -337,8 +337,16 @@ mark.hl {
   color: var(--text);
 }
 
+.story-line mark.hl {
+  background: transparent;
+  padding: 0;
+}
+
 .story-line mark.hl .w.on {
   color: var(--text);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  border-radius: 3px;
+  padding: 0.02em 0.18em;
 }
 
 /* Pixelated Pet Companion */
