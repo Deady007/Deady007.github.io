@@ -521,9 +521,41 @@ function updateScrollRail() {
 window.addEventListener("load", updateScrollRail);
 updateScrollRail();
 
+function skipAllChapters() {
+  activeTypingIdx = null;
+  petActive = false;
+  petReturning = false;
+  autoScrolling = false;
+  if (companion) companion.classList.remove("active");
+
+  unlockedUpTo = sections.length - 1;
+  sections.forEach((sec, i) => {
+    visited.add(i);
+    typedDone.add(i);
+    sec.classList.remove("chapter-locked");
+    sec.classList.add("chapter-unlocked", "revealed");
+  });
+
+  document.querySelectorAll(".story-line .c").forEach((c) => c.classList.add("on"));
+  document.querySelectorAll(".story-line mark.hl .word-wrap").forEach((w) => w.classList.add("lit"));
+
+  const skipBtn = document.getElementById("skip-all-btn");
+  if (skipBtn) skipBtn.style.display = "none";
+  updateHud(getCurrentSectionIndex());
+}
+
+const skipBtn = document.getElementById("skip-all-btn");
+if (skipBtn) skipBtn.addEventListener("click", skipAllChapters);
+
 document.addEventListener("keydown", (e) => {
   const tag = document.activeElement?.tagName;
   if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+  if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+    e.preventDefault();
+    skipAllChapters();
+    return;
+  }
 
   if (e.key === "Enter" || e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ") {
     if ((e.key === "Enter" || e.key === " ") && (tag === "BUTTON" || tag === "A")) return;
