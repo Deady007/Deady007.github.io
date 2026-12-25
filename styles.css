@@ -28,10 +28,9 @@ body {
   margin: 0;
   background-color: var(--bg);
   background-image:
-    radial-gradient(circle at 50% 18%, color-mix(in srgb, var(--accent) 8%, transparent) 0%, transparent 48%),
-    radial-gradient(color-mix(in srgb, var(--text) 9%, transparent) 1px, transparent 1px);
-  background-size: 100% 100%, 24px 24px;
-  background-attachment: fixed;
+    linear-gradient(to right, color-mix(in srgb, var(--text) 4%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--text) 4%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
   color: var(--text);
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   line-height: 1.7;
@@ -291,18 +290,16 @@ h2 {
   color: var(--bg);
 }
 
-/* Open artifacts with subtle surface texture and generous scale */
+/* Crisp architectural artifact frames (zero blurry gradients) */
 .open-object,
 .hero-object {
   position: relative;
   display: grid;
   gap: 1.75rem;
   padding: clamp(1.75rem, 3vw, 2.75rem);
-  border: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
-  border-radius: 16px;
-  background:
-    radial-gradient(circle at 80% 20%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 60%),
-    linear-gradient(180deg, color-mix(in srgb, var(--text) 3%, transparent), transparent);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
 }
 
 /* Right-Side Live Glowing Scroll Rail */
