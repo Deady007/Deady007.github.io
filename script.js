@@ -58,20 +58,20 @@ function renderModule(key) {
   if (modScope) modScope.textContent = mod.scope;
 
   modFlow.innerHTML = mod.steps.map((s, i) => `
-    <button type="button" class="wf-node ${i === 0 ? "active" : ""}" style="--c:${s.c}" data-mstep="${i}">
+    <button type="button" class="step-item ${i === 0 ? "active" : ""}" data-mstep="${i}">
       <span class="n-code">${s.code}</span>
-      <span class="n-name">${s.name}</span>
-      <span class="n-out">${s.out}</span>
+      <strong>${s.name}</strong>
+      <small>${s.out}</small>
     </button>
   `).join("");
 
   const showStep = (i) => {
     const s = mod.steps[i];
-    modFlow.querySelectorAll(".wf-node").forEach((n, idx) => n.classList.toggle("active", idx === i));
+    modFlow.querySelectorAll(".step-item").forEach((n, idx) => n.classList.toggle("active", idx === i));
     modInspector.innerHTML = `<span class="mono-id">${s.code} &bull; ${s.name.toUpperCase()}</span><p>${s.detail}</p>`;
   };
   showStep(0);
-  modFlow.querySelectorAll(".wf-node").forEach((btn) => {
+  modFlow.querySelectorAll(".step-item").forEach((btn) => {
     btn.addEventListener("click", () => showStep(Number(btn.dataset.mstep)));
   });
 }

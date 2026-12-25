@@ -2,7 +2,6 @@
   color-scheme: light dark;
 
   --bg: light-dark(#f7f7f5, #090808);
-  --surface-2: light-dark(#ecece8, #141416);
   --text: light-dark(#111113, #f4f4f6);
   --muted: light-dark(#5a5a63, #8e8e98);
   --line: light-dark(#dcdcd6, #242429);
@@ -82,7 +81,7 @@ body {
   color: var(--accent);
 }
 
-/* Full-screen sections */
+/* Full-screen alternating sections */
 .split {
   min-height: calc(100dvh - 68px);
   display: grid;
@@ -187,7 +186,7 @@ h2 {
 .open-object,
 .hero-object {
   display: grid;
-  gap: 1.5rem;
+  gap: 1.6rem;
 }
 
 .seal-row {
@@ -204,7 +203,7 @@ h2 {
 }
 
 .hero-object:hover .stamp-seal {
-  transform: rotate(6deg) scale(1.06);
+  transform: rotate(6deg) scale(1.05);
 }
 
 .live-tag {
@@ -217,10 +216,10 @@ h2 {
 }
 
 .dot {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 999px;
-  background: #22c55e;
+  background: var(--accent);
 }
 
 .fact-display {
@@ -232,23 +231,29 @@ h2 {
   min-height: 4.2rem;
 }
 
-.meta-strip {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.85rem;
+/* Hero Spec Table */
+.spec-table {
+  margin: 0;
+  border-top: 1px solid var(--line);
 }
 
-.meta-cell {
-  padding: 0.65rem 0.85rem;
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--c, var(--accent));
-  border-radius: 8px;
+.spec-table > div {
   display: grid;
-  gap: 0.15rem;
+  grid-template-columns: 110px 1fr;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.88rem;
 }
 
-.meta-cell strong {
-  font-size: 0.84rem;
+.spec-table dt {
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+
+.spec-table dd {
+  margin: 0;
+  color: var(--text);
 }
 
 /* Shared interactive toolbar */
@@ -323,7 +328,43 @@ h2 {
   flex-wrap: wrap;
 }
 
-/* Interactive Node-Flow & Ledgers */
+/* 01 Horizontal Stepper Rail */
+.stepper-rail {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+
+.step-item {
+  font-family: inherit;
+  text-align: left;
+  padding: 0.75rem 0;
+  border: none;
+  border-top: 2px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  display: grid;
+  gap: 0.25rem;
+  transition: border-color 140ms ease, color 140ms ease;
+}
+
+.step-item:hover,
+.step-item.active {
+  border-top-color: var(--accent);
+  color: var(--text);
+}
+
+.step-item strong {
+  font-size: 0.88rem;
+}
+
+.step-item small {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+/* 02 Interactive SVG Node-Flow (Monochrome + 1 Accent) */
 .wf-map {
   position: relative;
   display: grid;
@@ -381,7 +422,7 @@ h2 {
   width: min(340px, 100%);
   padding: 0.7rem 0.95rem;
   border: 1px solid var(--line);
-  border-left: 3px solid var(--c, var(--accent));
+  border-left: 3px solid var(--line);
   border-radius: 8px;
   background: var(--bg);
   color: var(--text);
@@ -391,22 +432,21 @@ h2 {
   transition: transform 140ms ease, border-color 140ms ease;
 }
 
-.wf-branch .wf-node,
-.ledger-grid .wf-node,
-.net-grid .wf-node {
+.wf-branch .wf-node {
   width: 100%;
 }
 
 .wf-node:hover,
 .wf-node.active {
-  border-color: var(--c, var(--accent));
+  border-color: var(--accent);
+  border-left-color: var(--accent);
   transform: translateY(-2px);
 }
 
 .n-code {
   font-size: 0.7rem;
   letter-spacing: 0.06em;
-  color: var(--c, var(--accent));
+  color: var(--accent);
   font-weight: 700;
 }
 
@@ -431,44 +471,104 @@ h2 {
   color: var(--muted);
 }
 
-/* 01 Module E2E Flow */
-.mod-flow {
+/* 03 Terminal Traceroute */
+.term-trace {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.85rem;
 }
 
-/* 03 Infra Topology */
-.net-grid {
+.trace-row {
+  font-family: inherit;
   display: grid;
-  gap: 0.9rem;
+  grid-template-columns: 3rem 12rem 1fr;
+  gap: 1rem;
+  align-items: center;
+  text-align: left;
+  padding: 0.85rem 0.5rem;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.86rem;
+  transition: color 140ms ease, padding-inline 140ms ease;
 }
 
-/* 04 Security Ledger */
-.ledger-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.9rem;
+.trace-row:hover,
+.trace-row.active {
+  color: var(--text);
+  padding-inline: 0.9rem;
 }
 
-/* 05 Stack Matrix */
-.stack-matrix {
-  display: grid;
-  gap: 0.85rem;
+.trace-row.active .trace-hop,
+.trace-row.active .trace-host {
+  color: var(--accent);
 }
 
-.matrix-row {
-  padding: 0.85rem 1rem;
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--c, var(--accent));
-  border-radius: 8px;
-  display: grid;
-  gap: 0.25rem;
+.trace-host {
+  font-weight: 700;
 }
 
-.matrix-row strong {
-  font-size: 0.88rem;
-  font-weight: 500;
+/* 04 Monochrome Audit Log */
+.audit-list {
+  display: grid;
+}
+
+.audit-row {
+  font-family: inherit;
+  display: grid;
+  grid-template-columns: 5.5rem 1fr auto;
+  gap: 1rem;
+  align-items: center;
+  text-align: left;
+  padding: 0.95rem 0.25rem;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: color 140ms ease;
+}
+
+.audit-row:hover,
+.audit-row.active {
+  color: var(--text);
+}
+
+.audit-row.active .audit-tag,
+.audit-row.active .audit-arrow {
+  color: var(--accent);
+}
+
+.audit-tag {
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* 05 Clean Typographic Index */
+.index-lines {
+  margin: 0;
+}
+
+.index-lines > div {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 1rem;
+  padding: 1.05rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+
+.index-lines dt {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+}
+
+.index-lines dd {
+  margin: 0;
+  color: var(--text);
 }
 
 /* 06 Sprint0 Mobile 4-Screen Specimen */
@@ -621,20 +721,26 @@ h2 {
     order: 0;
   }
 
-  .meta-strip,
-  .mod-flow,
-  .ledger-grid,
+  .stepper-rail,
   .wireframe-grid {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .trace-row {
+    grid-template-columns: 2.5rem 1fr;
+  }
+
+  .trace-desc {
+    grid-column: 2;
   }
 }
 
 @media (max-width: 560px) {
-  .meta-strip,
-  .mod-flow,
-  .ledger-grid,
+  .stepper-rail,
   .wf-branch,
-  .wireframe-grid {
+  .wireframe-grid,
+  .index-lines > div,
+  .spec-table > div {
     grid-template-columns: 1fr;
   }
 }

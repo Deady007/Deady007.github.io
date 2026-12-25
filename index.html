@@ -28,7 +28,7 @@
   </header>
 
   <main id="top" class="wrap">
-    <!-- HERO: Text Left | Interactive Status & Seal Artifact Right -->
+    <!-- HERO: Text Left | Verification Seal & Spec Table Right -->
     <section class="split hero-split">
       <div class="col-text">
         <p class="eyebrow">VADODARA, IN &bull; PO / BA @ FISCAL OX</p>
@@ -47,7 +47,7 @@
         <div class="hero-object">
           <div class="seal-row">
             <div class="stamp-seal" aria-hidden="true">
-              <svg viewBox="0 0 120 120" width="108" height="108">
+              <svg viewBox="0 0 120 120" width="104" height="104">
                 <circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/>
                 <circle cx="60" cy="60" r="42" fill="none" stroke="currentColor" stroke-width="1.5"/>
                 <text x="60" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">VERIFIED</text>
@@ -65,25 +65,16 @@
             Currently owning ERP &amp; ISO 17025 LIMS delivery at Fiscal Ox (Jul 2025&ndash;Present).
           </p>
 
-          <div class="meta-strip">
-            <div class="meta-cell" style="--c:var(--accent)">
-              <span class="n-code">ROLE</span>
-              <strong>PO / BA @ Fiscal Ox</strong>
-            </div>
-            <div class="meta-cell" style="--c:#22c55e">
-              <span class="n-code">COMPLIANCE</span>
-              <strong>ISO 17025 LIMS</strong>
-            </div>
-            <div class="meta-cell" style="--c:#a855f7">
-              <span class="n-code">SYSTEMS</span>
-              <strong>Linux &bull; MCP Ops</strong>
-            </div>
-          </div>
+          <dl class="spec-table">
+            <div><dt>ROLE</dt><dd>PO / BA @ Fiscal Ox</dd></div>
+            <div><dt>DOMAIN</dt><dd>Pharma ERP &amp; ISO 17025 LIMS</dd></div>
+            <div><dt>SYSTEMS</dt><dd>Linux &bull; MCP Workflows</dd></div>
+          </dl>
         </div>
       </div>
     </section>
 
-    <!-- 01: PRODUCT & DELIVERY (Text Left | Interactive E2E Module Flow Right) -->
+    <!-- 01: PRODUCT & DELIVERY (Text Left | Horizontal Stepper Pipeline Right) -->
     <section id="product" class="split">
       <div class="col-text">
         <p class="section-num">01 / PRODUCT &amp; DELIVERY</p>
@@ -107,7 +98,7 @@
             <span class="wf-status" id="mod-scope">SCOPE: LIVE + DEMO</span>
           </div>
 
-          <div class="mod-flow" id="mod-flow"></div>
+          <div class="stepper-rail" id="mod-flow"></div>
 
           <div class="wf-inspector" id="mod-inspector"></div>
         </div>
@@ -131,7 +122,7 @@
             </svg>
 
             <div class="wf-lvl">
-              <button type="button" class="wf-node active" style="--c:#22c55e" data-wf="0">
+              <button type="button" class="wf-node active" data-wf="0">
                 <span class="n-code">IN-01</span>
                 <span class="n-name">Voice &amp; QA Capture</span>
                 <span class="n-out">Wispr Flow &bull; Call Notes &bull; Screenshots</span>
@@ -139,7 +130,7 @@
             </div>
 
             <div class="wf-lvl">
-              <button type="button" class="wf-node" style="--c:var(--accent)" data-wf="1">
+              <button type="button" class="wf-node" data-wf="1">
                 <span class="n-code">CORE-02</span>
                 <span class="n-name">Atlas Copilot + Skills</span>
                 <span class="n-out">shapes Tanvi-style stories &amp; BUG-01 cards</span>
@@ -147,12 +138,12 @@
             </div>
 
             <div class="wf-lvl wf-branch">
-              <button type="button" class="wf-node" style="--c:#f59e0b" data-wf="2">
+              <button type="button" class="wf-node" data-wf="2">
                 <span class="n-code">MCP-A</span>
                 <span class="n-name">Sprint0</span>
                 <span class="n-out">HTML stories &amp; triage</span>
               </button>
-              <button type="button" class="wf-node" style="--c:#a855f7" data-wf="3">
+              <button type="button" class="wf-node" data-wf="3">
                 <span class="n-code">MCP-B</span>
                 <span class="n-name">Notion &amp; Slack</span>
                 <span class="n-out">Daily Logs &amp; drafts</span>
@@ -160,7 +151,7 @@
             </div>
 
             <div class="wf-lvl">
-              <button type="button" class="wf-node" style="--c:#06b6d4" data-wf="4">
+              <button type="button" class="wf-node" data-wf="4">
                 <span class="n-code">SYNC-04</span>
                 <span class="n-name">Git + Obsidian Graph</span>
                 <span class="n-out">secret-redacted cross-PC memory</span>
@@ -187,7 +178,7 @@
       </div>
     </section>
 
-    <!-- 03: CLOUD, HOMELAB & NETWORKING (Text Left | Interactive Topology Right) -->
+    <!-- 03: CLOUD, HOMELAB & NETWORKING (Text Left | Interactive Terminal Traceroute Right) -->
     <section id="infra" class="split">
       <div class="col-text">
         <p class="section-num">03 / CLOUD, HOMELAB &amp; NETWORKING</p>
@@ -205,32 +196,30 @@
           <div class="wf-bar">
             <button type="button" class="cycle-btn" id="net-ping-btn"><span class="dot"></span> TRACE ROUTE</button>
             <button type="button" class="tab-btn" id="net-reset-btn">RESET</button>
-            <span class="wf-status" id="net-status">IDLE &bull; select a node or Trace Route</span>
+            <span class="wf-status" id="net-status">$ traceroute --homelab</span>
           </div>
 
-          <div class="net-grid" id="net-grid">
-            <button type="button" class="wf-node active" style="--c:#f59e0b" data-net="0">
-              <span class="n-code">HOP-01 &bull; EDGE</span>
-              <span class="n-name">Cloudflare DNS &amp; Tunnel</span>
-              <span class="n-out">HTTPS ingress via cloudflared</span>
+          <div class="term-trace" id="net-grid">
+            <button type="button" class="trace-row active" data-net="0">
+              <span class="trace-hop">01</span>
+              <span class="trace-host">cloudflare.edge</span>
+              <span class="trace-desc">HTTPS tunnel (cloudflared)</span>
             </button>
-            <button type="button" class="wf-node" style="--c:#22c55e" data-net="1">
-              <span class="n-code">HOP-02 &bull; HOST</span>
-              <span class="n-name">Linux OS + Docker</span>
-              <span class="n-out">systemd services &amp; containers</span>
+            <button type="button" class="trace-row" data-net="1">
+              <span class="trace-hop">02</span>
+              <span class="trace-host">linux.homelab</span>
+              <span class="trace-desc">OS, systemd &amp; Docker</span>
             </button>
-            <div class="wf-branch">
-              <button type="button" class="wf-node" style="--c:var(--accent)" data-net="2">
-                <span class="n-code">HOP-03A &bull; CLOUD</span>
-                <span class="n-name">AWS Services</span>
-                <span class="n-out">EC2, IAM &amp; cloud storage</span>
-              </button>
-              <button type="button" class="wf-node" style="--c:#06b6d4" data-net="3">
-                <span class="n-code">HOP-03B &bull; LAN</span>
-                <span class="n-name">IP &amp; Subnet Routing</span>
-                <span class="n-out">ports, SSH &amp; local transfers</span>
-              </button>
-            </div>
+            <button type="button" class="trace-row" data-net="2">
+              <span class="trace-hop">03</span>
+              <span class="trace-host">aws.cloud</span>
+              <span class="trace-desc">Compute &amp; IAM basics</span>
+            </button>
+            <button type="button" class="trace-row" data-net="3">
+              <span class="trace-hop">04</span>
+              <span class="trace-host">192.168.x.x</span>
+              <span class="trace-desc">Subnet, ports &amp; LAN routing</span>
+            </button>
           </div>
 
           <div class="wf-inspector" id="net-inspector">
@@ -241,35 +230,35 @@
       </div>
     </section>
 
-    <!-- 04: CYBERSECURITY & ANALYTICS (Interactive Ledger Left | Text Right) -->
+    <!-- 04: CYBERSECURITY & ANALYTICS (Monochrome Audit Log Left | Text Right) -->
     <section id="security" class="split split-reverse">
       <div class="col-art art-free">
         <div class="open-object">
           <div class="wf-bar">
-            <span class="rubber-stamp stamp-accent">SECURITY_LEDGER</span>
-            <span class="wf-status">CLICK RECORD TO INSPECT</span>
+            <span class="rubber-stamp">AUDIT_LOG</span>
+            <span class="wf-status">SELECT ENTRY TO INSPECT</span>
           </div>
 
-          <div class="ledger-grid">
-            <button type="button" class="wf-node active" style="--c:#ef4444" data-sec="0">
-              <span class="n-code">SIM-01 &bull; CYBER</span>
-              <span class="n-name">Tata Group Simulation</span>
-              <span class="n-out">Cybersecurity Analyst Track</span>
+          <div class="audit-list">
+            <button type="button" class="audit-row active" data-sec="0">
+              <span class="audit-tag">[PASS]</span>
+              <span class="audit-title">Tata Group Cybersecurity Simulation</span>
+              <span class="audit-arrow">&rarr;</span>
             </button>
-            <button type="button" class="wf-node" style="--c:var(--accent)" data-sec="1">
-              <span class="n-code">SIM-02 &bull; DATA</span>
-              <span class="n-name">Deloitte Australia</span>
-              <span class="n-out">Data Analytics Simulation</span>
+            <button type="button" class="audit-row" data-sec="1">
+              <span class="audit-tag">[PASS]</span>
+              <span class="audit-title">Deloitte Data Analytics Simulation</span>
+              <span class="audit-arrow">&rarr;</span>
             </button>
-            <button type="button" class="wf-node" style="--c:#22c55e" data-sec="2">
-              <span class="n-code">CTRL-03 &bull; ACCESS</span>
-              <span class="n-name">RBAC &amp; Permissions</span>
-              <span class="n-out">Role matrix &amp; scope audits</span>
+            <button type="button" class="audit-row" data-sec="2">
+              <span class="audit-tag">[CTRL]</span>
+              <span class="audit-title">RBAC &amp; Permission Scope Reviews</span>
+              <span class="audit-arrow">&rarr;</span>
             </button>
-            <button type="button" class="wf-node" style="--c:#f59e0b" data-sec="3">
-              <span class="n-code">LOG-04 &bull; INTEGRITY</span>
-              <span class="n-name">Audit &amp; Error Triage</span>
-              <span class="n-out">E-sign &amp; server log checks</span>
+            <button type="button" class="audit-row" data-sec="3">
+              <span class="audit-tag">[LOGS]</span>
+              <span class="audit-title">Server Trace &amp; E-Sign Triage</span>
+              <span class="audit-arrow">&rarr;</span>
             </button>
           </div>
 
@@ -292,7 +281,7 @@
       </div>
     </section>
 
-    <!-- 05: STACK & BACKGROUND (Text Left | Structured Stack Matrix Right) -->
+    <!-- 05: STACK & BACKGROUND (Text Left | Clean Typographic Index Right) -->
     <section id="stack" class="split">
       <div class="col-text">
         <p class="section-num">05 / STACK &amp; BACKGROUND</p>
@@ -308,28 +297,28 @@
       <div class="col-art art-free">
         <div class="open-object">
           <div class="wf-bar">
-            <span class="rubber-stamp">TECH_MATRIX</span>
+            <span class="rubber-stamp">TECH_INDEX</span>
             <span class="wf-status">VERIFIED REPO STACK</span>
           </div>
 
-          <div class="stack-matrix">
-            <div class="matrix-row" style="--c:var(--accent)">
-              <span class="n-code">01. LANGUAGES &amp; WEB</span>
-              <strong>Python &bull; TypeScript &bull; JavaScript &bull; PHP / Laravel &bull; Flask &bull; React &bull; Node.js</strong>
+          <dl class="index-lines">
+            <div>
+              <dt>01 / CODE</dt>
+              <dd>Python &bull; TypeScript &bull; JavaScript &bull; PHP / Laravel &bull; Flask &bull; React &bull; Node.js</dd>
             </div>
-            <div class="matrix-row" style="--c:#22c55e">
-              <span class="n-code">02. DATA &amp; STORAGE</span>
-              <strong>MySQL &bull; MongoDB &bull; JSON / CSV Pipelines &bull; Excel</strong>
+            <div>
+              <dt>02 / DATA</dt>
+              <dd>MySQL &bull; MongoDB &bull; CSV / JSON Pipelines &bull; Excel</dd>
             </div>
-            <div class="matrix-row" style="--c:#f59e0b">
-              <span class="n-code">03. INFRA &amp; TOOLING</span>
-              <strong>Linux &bull; Docker &bull; Cloudflare &bull; AWS &bull; Git / GitHub &bull; Sprint0 / Jira</strong>
+            <div>
+              <dt>03 / INFRA</dt>
+              <dd>Linux &bull; Docker &bull; Cloudflare &bull; AWS &bull; Git / GitHub &bull; Sprint0</dd>
             </div>
-            <div class="matrix-row" style="--c:#a855f7">
-              <span class="n-code">04. EDUCATION &amp; INTERNSHIP</span>
-              <strong>BCA, MSU Baroda (2022&ndash;2025) &bull; Laravel Intern, Deepak Foundation</strong>
+            <div>
+              <dt>04 / BASE</dt>
+              <dd>BCA, MSU Baroda (2022&ndash;2025) &bull; Laravel Intern, Deepak Foundation</dd>
             </div>
-          </div>
+          </dl>
         </div>
       </div>
     </section>
