@@ -28,8 +28,29 @@
   </header>
 
   <main id="top" class="wrap">
+    <!-- COVER: Full-Screen Rotating Ring Typography -->
+    <section class="cover" aria-label="Cover">
+      <div class="ring-stage">
+        <svg class="ring-svg" viewBox="0 0 420 420" role="img" aria-label="Viral Parmar rotating text ring">
+          <defs>
+            <path id="cover-circle" d="M 210, 210 m -162, 0 a 162,162 0 1,1 324,0 a 162,162 0 1,1 -324,0" />
+          </defs>
+          <text class="ring-text">
+            <textPath href="#cover-circle" startOffset="0%">
+              VIRAL PARMAR &bull; VIRAL PARMAR &bull; VIRAL PARMAR &bull;&nbsp;
+            </textPath>
+          </text>
+        </svg>
+        <div class="ring-center">
+          <span class="eyebrow">VADODARA, IN</span>
+          <strong class="ring-name">VIRAL<br>PARMAR</strong>
+          <a class="cover-scroll" href="#intro">ENTER &darr;</a>
+        </div>
+      </div>
+    </section>
+
     <!-- HERO: Text Left | Verification Seal & Spec Table Right -->
-    <section class="split hero-split">
+    <section id="intro" class="split hero-split">
       <div class="col-text">
         <p class="eyebrow">VADODARA, IN &bull; PO / BA @ FISCAL OX</p>
         <h1>Business Analyst, AI Workflow Builder &amp; Systems Enthusiast.</h1>
