@@ -1459,7 +1459,12 @@ main > section.revealed .col-art {
   }
 
   .studio-dock {
-    right: 0.85rem;
-    bottom: 0.85rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    max-width: calc(100vw - 1.5rem);
+  }
+
+  .studio-flyout {
+    width: min(320px, calc(100vw - 1.5rem));
   }
 }
