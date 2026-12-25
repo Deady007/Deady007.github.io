@@ -55,8 +55,10 @@ html, body {
   color: var(--accent);
 }
 
-.cine-meta .sep {
-  color: var(--muted);
+#frame-counter,
+.cine-meta .sep,
+.timeline-bar {
+  display: none;
 }
 
 .cine-actions {
