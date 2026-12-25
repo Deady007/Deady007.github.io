@@ -306,12 +306,13 @@ let petY = window.innerHeight * 0.4;
 let targetPetDocX = petX;
 let targetPetDocY = petY;
 let petActive = false;
+let petReturning = false;
 let lastFrameT = performance.now();
 
-function setCompanionTarget(el) {
+function setCompanionTarget(el, isStartOfLine = false) {
   if (!el) return;
   const r = el.getBoundingClientRect();
-  targetPetDocX = r.right + 6;
+  targetPetDocX = isStartOfLine ? r.left - 18 : r.right + 6;
   targetPetDocY = r.top + window.scrollY - 16;
   if (!autoScrolling && (r.top < 84 || r.bottom > window.innerHeight - 64)) {
     const targetY = Math.max(0, Math.min(getMaxAllowedY(), window.scrollY + r.top - window.innerHeight * 0.42));
@@ -331,7 +332,8 @@ function petLoop(now) {
 
   if (companion && petActive) {
     const targetViewY = targetPetDocY - window.scrollY;
-    const ease = 1 - Math.exp(-16 * dt); // Frame-rate independent smooth 60/120fps spring
+    const rate = petReturning ? 7.5 : 16; // Smooth calm glide on carriage returns & section flights
+    const ease = 1 - Math.exp(-rate * dt);
     petX += (targetPetDocX - petX) * ease;
     petY += (targetViewY - petY) * ease;
     companion.style.transform = `translate3d(${petX.toFixed(1)}px, ${petY.toFixed(1)}px, 0)`;
@@ -348,18 +350,15 @@ function flyCompanionToSection(nextIdx, callback) {
     return;
   }
   petActive = true;
+  petReturning = true;
   companion.classList.add("active");
 
-  // Compute exact destination coordinates in document space once
   const r = firstChar.getBoundingClientRect();
-  const destX = r.left - 34;
-  const destDocY = r.top + window.scrollY - 16;
-
-  // Swoop target immediately while page smoothly scrolls; spring handles 60/120fps arc
-  targetPetDocX = destX;
-  targetPetDocY = destDocY;
+  targetPetDocX = r.left - 24;
+  targetPetDocY = r.top + window.scrollY - 16;
 
   scrollToSection(nextIdx, () => {
+    petReturning = false;
     if (callback) callback();
   });
 }
@@ -379,12 +378,15 @@ function typeChapter(secIdx) {
   }
 
   let cIdx = 0;
+  let lastCharY = chars[0].getBoundingClientRect().top + window.scrollY;
+  let pausedForReturn = false;
   let nextAt = performance.now() + (autoScrolling ? 450 : 250);
   petActive = true;
+  petReturning = false;
   if (companion) {
     const firstRect = chars[0].getBoundingClientRect();
     if (!companion.classList.contains("active")) {
-      petX = firstRect.left - 32;
+      petX = firstRect.left - 24;
       petY = firstRect.top - 16;
       companion.classList.add("active");
     }
@@ -410,13 +412,31 @@ function typeChapter(secIdx) {
         }
         return;
       }
+
       const chEl = chars[cIdx];
+      const chRect = chEl.getBoundingClientRect();
+      const chDocY = chRect.top + window.scrollY;
+
+      // Detect line wrap: glide smoothly back to start of next line before typing it
+      if (!pausedForReturn && cIdx > 0 && chDocY > lastCharY + 14) {
+        pausedForReturn = true;
+        petReturning = true;
+        setCompanionTarget(chEl, true);
+        nextAt = now + 420;
+        requestAnimationFrame(frame);
+        return;
+      }
+
+      pausedForReturn = false;
+      petReturning = false;
+      lastCharY = chDocY;
+
       chEl.classList.add("on");
       const wordParent = chEl.closest(".word-wrap");
       if (wordParent && wordParent.parentElement?.classList.contains("hl") && chEl === wordParent.lastElementChild) {
         wordParent.classList.add("lit");
       }
-      setCompanionTarget(chEl);
+      setCompanionTarget(chEl, false);
       nextAt = now + getCharDelay(chEl.textContent);
       cIdx++;
     }
