@@ -90,8 +90,24 @@ body {
   min-height: calc(100dvh - 68px);
   display: grid;
   place-items: center;
+  align-content: center;
+  gap: 2.25rem;
   padding: 2rem 0;
   border-bottom: 1px solid var(--line);
+}
+
+.cover-pillars {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 2.5rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.cover-pillars strong {
+  color: var(--accent);
 }
 
 .ring-stage {
@@ -212,19 +228,29 @@ body {
 
 .hl-item {
   display: grid;
-  gap: 0.1rem;
+  gap: 0.15rem;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--accent);
 }
 
 .hl-item span {
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   letter-spacing: 0.08em;
   color: var(--accent);
   font-weight: 700;
 }
 
 .hl-item strong {
-  font-size: 0.86rem;
+  font-size: 0.94rem;
   color: var(--text);
+  font-weight: 700;
+}
+
+mark.hl {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--text);
+  padding: 0.05em 0.3em;
+  border-radius: 3px;
   font-weight: 600;
 }
 
