@@ -183,34 +183,72 @@ window.addEventListener("load", drawEdges);
 drawEdges();
 
 // Keyboard Section Expedition (Enter / ArrowDown -> Next, ArrowUp -> Prev) & Live Glowing Scroll Rail
+// Gamified Chapter HUD, Smooth Custom Scroll, Slow Storyteller Typewriter & Pixel Pet Companion
 const sections = Array.from(document.querySelectorAll("main > section"));
 const railDots = Array.from(document.querySelectorAll(".rail-dot"));
+const navLinks = Array.from(document.querySelectorAll('.nav a[href^="#"]'));
 const railFill = document.getElementById("rail-fill");
 const hudLabel = document.getElementById("hud-label");
 const hudFill = document.getElementById("hud-fill");
+const companion = document.getElementById("companion");
+
 const visited = new Set([0]);
+const typedDone = new Set([0]); // Cover (0) is already unlocked
+let unlockedUpTo = 1; // Intro (1) starts unlocked
+let typingTimer = null;
+let autoScrolling = false;
+let activeTypingIdx = null;
+
+function smoothScrollTo(targetY, duration = 900) {
+  autoScrolling = true;
+  const startY = window.scrollY;
+  const diff = targetY - startY;
+  const startT = performance.now();
+  function easeInOutCubic(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+  function frame(now) {
+    const t = Math.min(1, (now - startT) / duration);
+    window.scrollTo({ top: Math.round(startY + diff * easeInOutCubic(t)), behavior: "instant" });
+    if (t < 1) requestAnimationFrame(frame);
+    else autoScrolling = false;
+  }
+  requestAnimationFrame(frame);
+}
+
+function scrollToSection(idx) {
+  const sec = sections[idx];
+  if (!sec || idx > unlockedUpTo) return;
+  const top = Math.max(0, sec.offsetTop - 68);
+  smoothScrollTo(top, 900);
+}
 
 function updateHud(activeIdx) {
-  visited.add(activeIdx);
+  if (activeIdx <= unlockedUpTo) visited.add(activeIdx);
   railDots.forEach((d, i) => {
     d.classList.toggle("active", i === activeIdx);
     d.classList.toggle("visited", visited.has(i));
+    d.classList.toggle("locked", i > unlockedUpTo);
   });
-  const count = visited.size - 1; // chapters 01..07 after cover
+  // Update top nav lock states (nav indices map to sections 2..7)
+  navLinks.forEach((a) => {
+    const targetId = a.getAttribute("href")?.slice(1);
+    const sIdx = sections.findIndex((s) => s.id === targetId);
+    if (sIdx >= 0) a.classList.toggle("locked", sIdx > unlockedUpTo);
+  });
+
+  const count = visited.size - 1;
   const total = sections.length - 1;
   if (hudLabel) {
-    hudLabel.textContent = count >= total ? `COMPLETE ${total}/${total} ✓` : `CHAPTER ${String(count).padStart(2, "0")}/${String(total).padStart(2, "0")}`;
+    hudLabel.textContent =
+      count >= total && typedDone.size >= sections.length
+        ? `COMPLETE ${total}/${total} ✓`
+        : `CHAPTER ${String(Math.max(0, count)).padStart(2, "0")}/${String(total).padStart(2, "0")}`;
   }
   if (hudFill) {
     hudFill.style.width = `${Math.max(8, (visited.size / sections.length) * 100)}%`;
   }
 }
-
-// Word-by-word Slow Typewriter + Flying Companion + Sequential Chapter Unlock
-const companion = document.getElementById("companion");
-const typedDone = new Set([0]); // Cover (0) is already unlocked
-let unlockedUpTo = 1; // Intro (1) starts unlocked
-let typingTimer = null;
 
 function applyLocks() {
   sections.forEach((sec, i) => {
@@ -223,6 +261,7 @@ function applyLocks() {
       sec.classList.remove("chapter-unlocked");
     }
   });
+  updateHud(getCurrentSectionIndex());
 }
 
 document.querySelectorAll(".story-line").forEach((p) => {
@@ -251,57 +290,103 @@ document.querySelectorAll(".story-line").forEach((p) => {
 function moveCompanionTo(el) {
   if (!companion || !el) return;
   const r = el.getBoundingClientRect();
-  if (r.top < 0 || r.bottom > window.innerHeight) {
-    window.scrollTo({ top: Math.max(0, window.scrollY + r.top - window.innerHeight * 0.45), behavior: "smooth" });
+  if (!autoScrolling && (r.top < 84 || r.bottom > window.innerHeight - 64)) {
+    const targetY = Math.max(0, Math.min(getMaxAllowedY(), window.scrollY + r.top - window.innerHeight * 0.42));
+    smoothScrollTo(targetY, 550);
   }
   companion.classList.add("active");
-  companion.style.transform = `translate3d(${Math.round(r.right + 6)}px, ${Math.round(r.top - 4)}px, 0)`;
+  companion.style.transform = `translate3d(${Math.round(r.right + 8)}px, ${Math.round(r.top - 5)}px, 0)`;
+}
+
+function getWordDelay(text) {
+  const t = (text || "").trim();
+  if (/[.!?—]$/.test(t)) return 520;
+  if (/[,;:]$/.test(t)) return 380;
+  return 265;
 }
 
 function typeChapter(secIdx) {
   const sec = sections[secIdx];
-  if (!sec || typedDone.has(secIdx)) return;
+  if (!sec || typedDone.has(secIdx) || activeTypingIdx === secIdx) return;
+  activeTypingIdx = secIdx;
+
   const words = Array.from(sec.querySelectorAll(".story-line .w"));
   if (words.length === 0) {
     typedDone.add(secIdx);
+    activeTypingIdx = null;
     unlockedUpTo = Math.max(unlockedUpTo, secIdx + 1);
     applyLocks();
     return;
   }
 
   let wIdx = 0;
-  clearInterval(typingTimer);
-  typingTimer = setInterval(() => {
+  clearTimeout(typingTimer);
+
+  function step() {
     if (wIdx >= words.length) {
-      clearInterval(typingTimer);
       typedDone.add(secIdx);
+      activeTypingIdx = null;
       unlockedUpTo = Math.max(unlockedUpTo, secIdx + 1);
       applyLocks();
-      if (companion) companion.classList.remove("active");
-      // Smoothly advance to the newly unlocked next chapter after a brief pause
+      setTimeout(() => {
+        if (companion) companion.classList.remove("active");
+      }, 450);
       if (secIdx + 1 < sections.length) {
         setTimeout(() => {
-          sections[secIdx + 1].scrollIntoView({ behavior: "smooth" });
-        }, 650);
+          scrollToSection(secIdx + 1);
+        }, 1350);
       }
       return;
     }
     const w = words[wIdx];
     w.classList.add("on");
     moveCompanionTo(w);
+    const wait = getWordDelay(w.textContent);
     wIdx++;
-  }, 165);
+    typingTimer = setTimeout(step, wait);
+  }
+
+  // Allow smooth scroll into chapter to settle before companion starts typing
+  typingTimer = setTimeout(step, 500);
 }
 
-// Hard scroll-clamp so user cannot scroll past the active locked chapter
-window.addEventListener("scroll", () => {
-  if (unlockedUpTo < sections.length - 1) {
-    const maxAllowedY = Math.max(0, sections[unlockedUpTo].offsetTop - 68);
-    if (window.scrollY > maxAllowedY + 8) {
-      window.scrollTo({ top: maxAllowedY, behavior: "instant" });
-    }
+function getMaxAllowedY() {
+  if (unlockedUpTo >= sections.length - 1) {
+    return document.documentElement.scrollHeight - window.innerHeight;
   }
+  return Math.max(0, sections[unlockedUpTo].offsetTop - 68);
+}
+
+function clampScroll() {
+  if (autoScrolling) return;
+  const maxAllowedY = getMaxAllowedY();
+  if (window.scrollY > maxAllowedY + 4) {
+    window.scrollTo({ top: maxAllowedY, behavior: "instant" });
+  }
+}
+
+window.addEventListener("wheel", (e) => {
+  if (e.deltaY > 0 && window.scrollY >= getMaxAllowedY() - 2) {
+    e.preventDefault();
+  }
+}, { passive: false });
+
+window.addEventListener("scroll", () => {
+  clampScroll();
+  updateScrollRail();
 }, { passive: true });
+
+// Intercept link clicks for Cover CTA, Right Rail, and Top Nav
+document.querySelectorAll('a[href^="#"]').forEach((a) => {
+  a.addEventListener("click", (e) => {
+    const id = a.getAttribute("href")?.slice(1);
+    const targetIdx = sections.findIndex((s) => s.id === id);
+    if (targetIdx >= 0) {
+      e.preventDefault();
+      scrollToSection(Math.min(targetIdx, unlockedUpTo));
+    }
+  });
+});
 
 applyLocks();
 
@@ -315,7 +400,7 @@ const revealObs = new IntersectionObserver((entries) => {
       if (idx >= 1 && !typedDone.has(idx)) typeChapter(idx);
     }
   });
-}, { threshold: 0.28 });
+}, { threshold: 0.25 });
 
 sections.forEach((sec) => revealObs.observe(sec));
 
@@ -337,7 +422,6 @@ function updateScrollRail() {
   updateHud(activeIdx);
 }
 
-window.addEventListener("scroll", updateScrollRail, { passive: true });
 window.addEventListener("load", updateScrollRail);
 updateScrollRail();
 
@@ -345,16 +429,16 @@ document.addEventListener("keydown", (e) => {
   const tag = document.activeElement?.tagName;
   if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
 
-  if (e.key === "Enter" || e.key === "ArrowDown" || e.key === "PageDown") {
-    if (e.key === "Enter" && (tag === "BUTTON" || tag === "A")) return;
+  if (e.key === "Enter" || e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ") {
+    if ((e.key === "Enter" || e.key === " ") && (tag === "BUTTON" || tag === "A")) return;
     e.preventDefault();
     const cur = getCurrentSectionIndex();
     const next = Math.min(unlockedUpTo, sections.length - 1, cur + 1);
-    sections[next]?.scrollIntoView({ behavior: "smooth" });
+    scrollToSection(next);
   } else if (e.key === "ArrowUp" || e.key === "PageUp") {
     e.preventDefault();
     const cur = getCurrentSectionIndex();
     const prev = Math.max(0, cur - 1);
-    sections[prev]?.scrollIntoView({ behavior: "smooth" });
+    scrollToSection(prev);
   }
 });

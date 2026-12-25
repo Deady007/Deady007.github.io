@@ -324,9 +324,12 @@ mark.hl {
 
 .story-line .w {
   display: inline-block;
-  opacity: 0.06;
-  transform: translateY(6px);
-  transition: opacity 460ms cubic-bezier(0.22, 1, 0.36, 1), transform 460ms cubic-bezier(0.22, 1, 0.36, 1), color 460ms ease;
+  opacity: 0.05;
+  transform: translateY(7px);
+  transition:
+    opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 620ms ease;
 }
 
 .story-line .w.on {
@@ -351,7 +354,7 @@ mark.hl {
   pointer-events: none;
   z-index: 40;
   opacity: 0;
-  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), opacity 250ms ease;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease;
 }
 
 .companion svg {
@@ -574,6 +577,13 @@ main > section.revealed .col-art {
 .rail-dot.visited {
   border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
   color: var(--text);
+}
+
+.rail-dot.locked,
+.nav a.locked {
+  opacity: 0.25;
+  pointer-events: none;
+  cursor: not-allowed;
 }
 
 @media (max-width: 1120px) {
