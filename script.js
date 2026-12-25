@@ -181,3 +181,48 @@ if (wfResetBtn) {
 window.addEventListener("resize", drawEdges);
 window.addEventListener("load", drawEdges);
 drawEdges();
+
+// Keyboard Section Expedition (Enter / ArrowDown -> Next, ArrowUp -> Prev) & Live Glowing Scroll Rail
+const sections = Array.from(document.querySelectorAll("main > section"));
+const railDots = Array.from(document.querySelectorAll(".rail-dot"));
+const railFill = document.getElementById("rail-fill");
+
+function getCurrentSectionIndex() {
+  const mid = window.scrollY + window.innerHeight * 0.4;
+  let idx = 0;
+  for (let i = 0; i < sections.length; i++) {
+    if (sections[i].offsetTop <= mid) idx = i;
+  }
+  return idx;
+}
+
+function updateScrollRail() {
+  const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+  if (railFill) railFill.style.height = `${pct}%`;
+
+  const activeIdx = getCurrentSectionIndex();
+  railDots.forEach((d, i) => d.classList.toggle("active", i === activeIdx));
+}
+
+window.addEventListener("scroll", updateScrollRail, { passive: true });
+window.addEventListener("load", updateScrollRail);
+updateScrollRail();
+
+document.addEventListener("keydown", (e) => {
+  const tag = document.activeElement?.tagName;
+  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+  if (e.key === "Enter" || e.key === "ArrowDown" || e.key === "PageDown") {
+    if (e.key === "Enter" && (tag === "BUTTON" || tag === "A")) return;
+    e.preventDefault();
+    const cur = getCurrentSectionIndex();
+    const next = Math.min(sections.length - 1, cur + 1);
+    sections[next]?.scrollIntoView({ behavior: "smooth" });
+  } else if (e.key === "ArrowUp" || e.key === "PageUp") {
+    e.preventDefault();
+    const cur = getCurrentSectionIndex();
+    const prev = Math.max(0, cur - 1);
+    sections[prev]?.scrollIntoView({ behavior: "smooth" });
+  }
+});

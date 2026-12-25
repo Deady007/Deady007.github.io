@@ -28,8 +28,21 @@
   </header>
 
   <main id="top" class="wrap">
+    <!-- Live Right-Side Glowing Scroll Rail -->
+    <aside class="scroll-rail" aria-label="Section Progress">
+      <div class="rail-track"><div class="rail-fill" id="rail-fill"></div></div>
+      <a class="rail-dot active" href="#cover" data-sec-dot="0" title="00 Cover"><span>00</span></a>
+      <a class="rail-dot" href="#intro" data-sec-dot="1" title="Intro"><span>IN</span></a>
+      <a class="rail-dot" href="#product" data-sec-dot="2" title="01 Product"><span>01</span></a>
+      <a class="rail-dot" href="#ai" data-sec-dot="3" title="02 AI & MCP"><span>02</span></a>
+      <a class="rail-dot" href="#infra" data-sec-dot="4" title="03 Infra"><span>03</span></a>
+      <a class="rail-dot" href="#security" data-sec-dot="5" title="04 Security"><span>04</span></a>
+      <a class="rail-dot" href="#stack" data-sec-dot="6" title="05 Stack"><span>05</span></a>
+      <a class="rail-dot" href="#projects" data-sec-dot="7" title="06 Projects"><span>06</span></a>
+    </aside>
+
     <!-- COVER: Full-Screen Rotating Ring Typography -->
-    <section class="cover" aria-label="Cover">
+    <section id="cover" class="cover" aria-label="Cover">
       <div class="ring-stage">
         <svg class="ring-svg" viewBox="0 0 420 420" role="img" aria-label="Viral Parmar rotating text ring">
           <defs>
@@ -49,7 +62,7 @@
         <div class="ring-center">
           <span class="eyebrow">VADODARA, IN</span>
           <strong class="ring-name">VIRAL<br>PARMAR</strong>
-          <a class="cover-scroll" href="#intro">ENTER &darr;</a>
+          <a class="cover-scroll" href="#intro">PRESS ENTER OR CLICK &darr;</a>
         </div>
       </div>
     </section>
