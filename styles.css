@@ -205,8 +205,8 @@ h3 {
 
 .stamp-seal {
   position: absolute;
-  top: -26px;
-  right: -18px;
+  top: -48px;
+  right: 18px;
   color: var(--accent);
   background: var(--bg);
   border-radius: 999px;
@@ -236,6 +236,7 @@ h3 {
 
 .fact-display {
   margin: 0 0 1.75rem;
+  padding-right: 2.5rem;
   font-size: clamp(1.05rem, 1.4vw, 1.25rem);
   line-height: 1.6;
   min-height: 4.5rem;
