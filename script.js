@@ -186,6 +186,37 @@ drawEdges();
 const sections = Array.from(document.querySelectorAll("main > section"));
 const railDots = Array.from(document.querySelectorAll(".rail-dot"));
 const railFill = document.getElementById("rail-fill");
+const hudLabel = document.getElementById("hud-label");
+const hudFill = document.getElementById("hud-fill");
+const visited = new Set([0]);
+
+function updateHud(activeIdx) {
+  visited.add(activeIdx);
+  railDots.forEach((d, i) => {
+    d.classList.toggle("active", i === activeIdx);
+    d.classList.toggle("visited", visited.has(i));
+  });
+  const count = visited.size - 1; // chapters 01..07 after cover
+  const total = sections.length - 1;
+  if (hudLabel) {
+    hudLabel.textContent = count >= total ? `COMPLETE ${total}/${total} ✓` : `CHAPTER ${String(count).padStart(2, "0")}/${String(total).padStart(2, "0")}`;
+  }
+  if (hudFill) {
+    hudFill.style.width = `${Math.max(8, (visited.size / sections.length) * 100)}%`;
+  }
+}
+
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("revealed");
+      const idx = sections.indexOf(entry.target);
+      if (idx >= 0) updateHud(idx);
+    }
+  });
+}, { threshold: 0.28 });
+
+sections.forEach((sec) => revealObs.observe(sec));
 
 function getCurrentSectionIndex() {
   const mid = window.scrollY + window.innerHeight * 0.4;
@@ -202,7 +233,7 @@ function updateScrollRail() {
   if (railFill) railFill.style.height = `${pct}%`;
 
   const activeIdx = getCurrentSectionIndex();
-  railDots.forEach((d, i) => d.classList.toggle("active", i === activeIdx));
+  updateHud(activeIdx);
 }
 
 window.addEventListener("scroll", updateScrollRail, { passive: true });

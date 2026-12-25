@@ -68,6 +68,35 @@ body {
   letter-spacing: 0.08em;
 }
 
+.hud-meter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.hud-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+}
+
+.hud-bar {
+  width: 90px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.hud-fill {
+  width: 14%;
+  height: 100%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  transition: width 280ms ease;
+}
+
 .nav {
   display: flex;
   gap: 1.5rem;
@@ -447,11 +476,34 @@ h2 {
   color: var(--text);
 }
 
+/* Scroll-driven kinetic reveal per chapter */
+main > section:not(.cover) .col-text,
+main > section:not(.cover) .col-art {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 480ms ease, transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+main > section.revealed .col-text,
+main > section.revealed .col-art {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+main > section.revealed .col-art {
+  transition-delay: 110ms;
+}
+
 .rail-dot.active {
   border-color: var(--accent);
   color: var(--accent);
   box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 65%, transparent);
   transform: scale(1.12);
+}
+
+.rail-dot.visited {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  color: var(--text);
 }
 
 @media (max-width: 1120px) {
