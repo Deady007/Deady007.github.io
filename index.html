@@ -28,7 +28,7 @@
   </header>
 
   <main id="top" class="wrap">
-    <!-- HERO: Text Left | Floating Seal & Live Fact Object Right (No Card) -->
+    <!-- HERO: Text Left | Interactive Status & Seal Artifact Right -->
     <section class="split hero-split">
       <div class="col-text">
         <p class="eyebrow">VADODARA, IN &bull; PO / BA @ FISCAL OX</p>
@@ -47,7 +47,7 @@
         <div class="hero-object">
           <div class="seal-row">
             <div class="stamp-seal" aria-hidden="true">
-              <svg viewBox="0 0 120 120" width="112" height="112">
+              <svg viewBox="0 0 120 120" width="108" height="108">
                 <circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/>
                 <circle cx="60" cy="60" r="42" fill="none" stroke="currentColor" stroke-width="1.5"/>
                 <text x="60" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">VERIFIED</text>
@@ -58,23 +58,32 @@
               <span class="dot"></span>
               <span>SYSTEM_STATUS: ACTIVE</span>
             </div>
+            <button type="button" class="cycle-btn" id="cycle-fact-btn">NEXT FACT &rarr;</button>
           </div>
 
           <p class="fact-display" id="fact-display">
             Currently owning ERP &amp; ISO 17025 LIMS delivery at Fiscal Ox (Jul 2025&ndash;Present).
           </p>
 
-          <div class="sticker-row">
-            <span class="sticker tilt-l">PO / BA</span>
-            <span class="sticker tilt-r">LINUX</span>
-            <span class="sticker">MCP_OPS</span>
-            <button type="button" class="cycle-btn" id="cycle-fact-btn">NEXT FACT &rarr;</button>
+          <div class="meta-strip">
+            <div class="meta-cell" style="--c:var(--accent)">
+              <span class="n-code">ROLE</span>
+              <strong>PO / BA @ Fiscal Ox</strong>
+            </div>
+            <div class="meta-cell" style="--c:#22c55e">
+              <span class="n-code">COMPLIANCE</span>
+              <strong>ISO 17025 LIMS</strong>
+            </div>
+            <div class="meta-cell" style="--c:#a855f7">
+              <span class="n-code">SYSTEMS</span>
+              <strong>Linux &bull; MCP Ops</strong>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 01: Text Left | Borderless Interactive Module Switcher Right -->
+    <!-- 01: PRODUCT & DELIVERY (Text Left | Interactive E2E Module Flow Right) -->
     <section id="product" class="split">
       <div class="col-text">
         <p class="section-num">01 / PRODUCT &amp; DELIVERY</p>
@@ -89,29 +98,23 @@
 
       <div class="col-art art-free">
         <div class="open-object">
-          <div class="tab-bar" role="tablist" aria-label="Product Modules">
-            <button type="button" class="tab-btn active" data-module="erp">01.ERP_SCM</button>
-            <button type="button" class="tab-btn" data-module="lims">02.ISO_LIMS</button>
-            <button type="button" class="tab-btn" data-module="hrms">03.HRMS</button>
-          </div>
-          <div class="module-stage" id="module-stage">
-            <div class="stage-top">
-              <span class="rubber-stamp">SCOPE: LIVE + DEMO</span>
-              <span class="mono-id">MOD-01</span>
+          <div class="wf-bar">
+            <div class="tab-bar" role="tablist" aria-label="Product Modules">
+              <button type="button" class="tab-btn active" data-module="erp">01.ERP_SCM</button>
+              <button type="button" class="tab-btn" data-module="lims">02.ISO_LIMS</button>
+              <button type="button" class="tab-btn" data-module="hrms">03.HRMS</button>
             </div>
-            <h3>Pharma API ERP &amp; SCM</h3>
-            <p>End-to-end flow from Purchase Request and GRN to FEFO lot allocation, batch execution, and thermal ZPL/HTML label printing.</p>
-            <div class="sticker-row">
-              <span class="sticker">FEFO_LOTS</span>
-              <span class="sticker tilt-r">BATCH_PLAN</span>
-              <span class="sticker tilt-l">ZPL / HTML</span>
-            </div>
+            <span class="wf-status" id="mod-scope">SCOPE: LIVE + DEMO</span>
           </div>
+
+          <div class="mod-flow" id="mod-flow"></div>
+
+          <div class="wf-inspector" id="mod-inspector"></div>
         </div>
       </div>
     </section>
 
-    <!-- 02: Interactive SVG Node-Flow Artifact Left | Text Right -->
+    <!-- 02: AI WORKFLOWS & MCPs (Interactive SVG Node-Flow Left | Text Right) -->
     <section id="ai" class="split split-reverse">
       <div class="col-art art-free">
         <div class="open-object wf-board" id="atlas-workflow">
@@ -184,7 +187,7 @@
       </div>
     </section>
 
-    <!-- 03: Text Left | Borderless Topology SVG & Stickers Right -->
+    <!-- 03: CLOUD, HOMELAB & NETWORKING (Text Left | Interactive Topology Right) -->
     <section id="infra" class="split">
       <div class="col-text">
         <p class="section-num">03 / CLOUD, HOMELAB &amp; NETWORKING</p>
@@ -199,67 +202,80 @@
 
       <div class="col-art art-free">
         <div class="open-object">
-          <div class="stage-top">
-            <span class="rubber-stamp">LAB_TOPOLOGY</span>
-            <span class="mono-id">NET-03</span>
+          <div class="wf-bar">
+            <button type="button" class="cycle-btn" id="net-ping-btn"><span class="dot"></span> TRACE ROUTE</button>
+            <button type="button" class="tab-btn" id="net-reset-btn">RESET</button>
+            <span class="wf-status" id="net-status">IDLE &bull; select a node or Trace Route</span>
           </div>
-          <svg class="net-svg" viewBox="0 0 340 160" role="img" aria-label="Homelab and Cloud Topology Diagram">
-            <rect x="8" y="54" width="82" height="48" rx="24" fill="none" stroke="currentColor" stroke-width="1.5"/>
-            <text x="49" y="75" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">EDGE</text>
-            <text x="49" y="89" text-anchor="middle" font-size="8" fill="currentColor">Cloudflare</text>
 
-            <line x1="90" y1="78" x2="128" y2="78" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <div class="net-grid" id="net-grid">
+            <button type="button" class="wf-node active" style="--c:#f59e0b" data-net="0">
+              <span class="n-code">HOP-01 &bull; EDGE</span>
+              <span class="n-name">Cloudflare DNS &amp; Tunnel</span>
+              <span class="n-out">HTTPS ingress via cloudflared</span>
+            </button>
+            <button type="button" class="wf-node" style="--c:#22c55e" data-net="1">
+              <span class="n-code">HOP-02 &bull; HOST</span>
+              <span class="n-name">Linux OS + Docker</span>
+              <span class="n-out">systemd services &amp; containers</span>
+            </button>
+            <div class="wf-branch">
+              <button type="button" class="wf-node" style="--c:var(--accent)" data-net="2">
+                <span class="n-code">HOP-03A &bull; CLOUD</span>
+                <span class="n-name">AWS Services</span>
+                <span class="n-out">EC2, IAM &amp; cloud storage</span>
+              </button>
+              <button type="button" class="wf-node" style="--c:#06b6d4" data-net="3">
+                <span class="n-code">HOP-03B &bull; LAN</span>
+                <span class="n-name">IP &amp; Subnet Routing</span>
+                <span class="n-out">ports, SSH &amp; local transfers</span>
+              </button>
+            </div>
+          </div>
 
-            <rect x="128" y="48" width="88" height="60" rx="30" fill="none" stroke="currentColor" stroke-width="2"/>
-            <text x="172" y="74" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">SERVER</text>
-            <text x="172" y="89" text-anchor="middle" font-size="8" fill="currentColor">Linux + Docker</text>
-
-            <line x1="216" y1="62" x2="250" y2="38" stroke="currentColor" stroke-width="1.5"/>
-            <line x1="216" y1="94" x2="250" y2="118" stroke="currentColor" stroke-width="1.5"/>
-
-            <rect x="250" y="14" width="82" height="44" rx="22" fill="none" stroke="currentColor" stroke-width="1.5"/>
-            <text x="291" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">AWS</text>
-            <text x="291" y="48" text-anchor="middle" font-size="8" fill="currentColor">Cloud</text>
-
-            <rect x="250" y="98" width="82" height="44" rx="22" fill="none" stroke="currentColor" stroke-width="1.5"/>
-            <text x="291" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">LAN / IP</text>
-            <text x="291" y="132" text-anchor="middle" font-size="8" fill="currentColor">Homelab</text>
-          </svg>
-          <div class="sticker-row">
-            <span class="sticker tilt-l">AWS</span>
-            <span class="sticker">CLOUDFLARE</span>
-            <span class="sticker tilt-r">DOCKER</span>
-            <span class="sticker">IP_ROUTING</span>
+          <div class="wf-inspector" id="net-inspector">
+            <span class="mono-id">HOP-01 &bull; CLOUDFLARE EDGE</span>
+            <p>Exposes local services over HTTPS using <code>cloudflared</code> tunnels without opening raw router ports.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 04: Floating Stamp Collage Left | Text Right -->
+    <!-- 04: CYBERSECURITY & ANALYTICS (Interactive Ledger Left | Text Right) -->
     <section id="security" class="split split-reverse">
       <div class="col-art art-free">
         <div class="open-object">
-          <div class="stage-top">
-            <span class="rubber-stamp stamp-accent">SECURITY_MINDSET</span>
-            <span class="mono-id">SEC-04</span>
+          <div class="wf-bar">
+            <span class="rubber-stamp stamp-accent">SECURITY_LEDGER</span>
+            <span class="wf-status">CLICK RECORD TO INSPECT</span>
           </div>
-          <div class="stamp-collage">
-            <div class="floating-stamp tilt-l">
-              <strong>TATA GROUP</strong>
-              <span>Cybersecurity Analyst Simulation</span>
-            </div>
-            <div class="floating-stamp tilt-r">
-              <strong>DELOITTE AUSTRALIA</strong>
-              <span>Data Analytics Simulation</span>
-            </div>
-            <div class="floating-stamp tilt-r">
-              <strong>RBAC &amp; ACCESS</strong>
-              <span>Role-Permission Matrix Reviews</span>
-            </div>
-            <div class="floating-stamp tilt-l">
-              <strong>AUDIT &amp; ANOMALY</strong>
-              <span>Data Integrity &amp; Issue Triage</span>
-            </div>
+
+          <div class="ledger-grid">
+            <button type="button" class="wf-node active" style="--c:#ef4444" data-sec="0">
+              <span class="n-code">SIM-01 &bull; CYBER</span>
+              <span class="n-name">Tata Group Simulation</span>
+              <span class="n-out">Cybersecurity Analyst Track</span>
+            </button>
+            <button type="button" class="wf-node" style="--c:var(--accent)" data-sec="1">
+              <span class="n-code">SIM-02 &bull; DATA</span>
+              <span class="n-name">Deloitte Australia</span>
+              <span class="n-out">Data Analytics Simulation</span>
+            </button>
+            <button type="button" class="wf-node" style="--c:#22c55e" data-sec="2">
+              <span class="n-code">CTRL-03 &bull; ACCESS</span>
+              <span class="n-name">RBAC &amp; Permissions</span>
+              <span class="n-out">Role matrix &amp; scope audits</span>
+            </button>
+            <button type="button" class="wf-node" style="--c:#f59e0b" data-sec="3">
+              <span class="n-code">LOG-04 &bull; INTEGRITY</span>
+              <span class="n-name">Audit &amp; Error Triage</span>
+              <span class="n-out">E-sign &amp; server log checks</span>
+            </button>
+          </div>
+
+          <div class="wf-inspector" id="sec-inspector">
+            <span class="mono-id">SIM-01 &bull; TATA GROUP CYBERSECURITY</span>
+            <p>Completed the Tata Group Cybersecurity Analyst Job Simulation covering IAM fundamentals, security analysis, and clear risk documentation.</p>
           </div>
         </div>
       </div>
@@ -276,7 +292,7 @@
       </div>
     </section>
 
-    <!-- 05: Text Left | Floating Tech Sticker Cloud Right -->
+    <!-- 05: STACK & BACKGROUND (Text Left | Structured Stack Matrix Right) -->
     <section id="stack" class="split">
       <div class="col-text">
         <p class="section-num">05 / STACK &amp; BACKGROUND</p>
@@ -291,60 +307,83 @@
 
       <div class="col-art art-free">
         <div class="open-object">
-          <div class="stage-top">
-            <span class="rubber-stamp">TECH_STICKERS</span>
-            <span class="mono-id">EDU + CODE</span>
+          <div class="wf-bar">
+            <span class="rubber-stamp">TECH_MATRIX</span>
+            <span class="wf-status">VERIFIED REPO STACK</span>
           </div>
-          <div class="sticker-wall big-stickers">
-            <span class="sticker">PYTHON</span>
-            <span class="sticker tilt-l">TYPESCRIPT</span>
-            <span class="sticker tilt-r">JAVASCRIPT</span>
-            <span class="sticker">PHP / LARAVEL</span>
-            <span class="sticker tilt-r">FLASK</span>
-            <span class="sticker">REACT</span>
-            <span class="sticker tilt-l">NODE.JS</span>
-            <span class="sticker">MYSQL</span>
-            <span class="sticker tilt-r">MONGODB</span>
-            <span class="sticker">GIT / GITHUB</span>
-          </div>
-          <div class="edu-strip">
-            <span>BCA &mdash; MSU BARODA (2022&ndash;2025)</span>
+
+          <div class="stack-matrix">
+            <div class="matrix-row" style="--c:var(--accent)">
+              <span class="n-code">01. LANGUAGES &amp; WEB</span>
+              <strong>Python &bull; TypeScript &bull; JavaScript &bull; PHP / Laravel &bull; Flask &bull; React &bull; Node.js</strong>
+            </div>
+            <div class="matrix-row" style="--c:#22c55e">
+              <span class="n-code">02. DATA &amp; STORAGE</span>
+              <strong>MySQL &bull; MongoDB &bull; JSON / CSV Pipelines &bull; Excel</strong>
+            </div>
+            <div class="matrix-row" style="--c:#f59e0b">
+              <span class="n-code">03. INFRA &amp; TOOLING</span>
+              <strong>Linux &bull; Docker &bull; Cloudflare &bull; AWS &bull; Git / GitHub &bull; Sprint0 / Jira</strong>
+            </div>
+            <div class="matrix-row" style="--c:#a855f7">
+              <span class="n-code">04. EDUCATION &amp; INTERNSHIP</span>
+              <strong>BCA, MSU Baroda (2022&ndash;2025) &bull; Laravel Intern, Deepak Foundation</strong>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 06: Visual Preview Left | Projects Text Right -->
+    <!-- 06: PROJECTS — Sprint0 Mobile (Interactive 4-Screen UI Specimen Left | Text Right) -->
     <section id="projects" class="split split-reverse">
       <div class="col-art art-free">
         <div class="open-object">
-          <div class="stage-top">
+          <div class="wf-bar">
             <span class="rubber-stamp stamp-accent">MOBILE_SPECIMEN</span>
-            <span class="mono-id">PWA &bull; MCP UI</span>
+            <span class="wf-status" id="spec-status">CLICK ANY SCREEN SPECIMEN</span>
           </div>
-          <div class="wireframe-row">
-            <div class="wire-frame">
-              <div class="wire-bar">FOCUS</div>
+
+          <div class="wireframe-grid">
+            <button type="button" class="wire-frame active" data-spec="0">
+              <div class="wire-bar">01. FOCUS</div>
               <div class="wire-kpi">2 IN REVIEW</div>
+              <div class="wire-meta">AI Waiting &bull; Overdue</div>
               <div class="wire-line"></div>
               <div class="wire-line short"></div>
-            </div>
-            <div class="wire-frame">
-              <div class="wire-bar">DASH</div>
-              <div class="wire-ring">20%</div>
-              <div class="wire-line"></div>
+            </button>
+            <button type="button" class="wire-frame" data-spec="1">
+              <div class="wire-bar">02. DASH</div>
+              <div class="wire-ring">KPI</div>
+              <div class="wire-meta">Pipeline &bull; Risk</div>
               <div class="wire-line short"></div>
-            </div>
-            <div class="wire-frame">
-              <div class="wire-bar">BOARD</div>
+            </button>
+            <button type="button" class="wire-frame" data-spec="2">
+              <div class="wire-bar">03. BOARD</div>
               <div class="wire-cols"><span></span><span></span><span></span></div>
+              <div class="wire-meta">Swipe Columns</div>
               <div class="wire-line short"></div>
-            </div>
+            </button>
+            <button type="button" class="wire-frame" data-spec="3">
+              <div class="wire-bar">04. STORIES</div>
+              <div class="wire-search">SEARCH &bull; FILTER</div>
+              <div class="wire-line"></div>
+              <div class="wire-meta">+ Create Sheet</div>
+            </button>
           </div>
-          <div class="sticker-row">
-            <span class="sticker">NODE.JS &ge; 20</span>
-            <span class="sticker tilt-l">OAUTH 2.0 PKCE</span>
-            <span class="sticker tilt-r">MCP PROXY</span>
+
+          <div class="proxy-strip">
+            <span>PWA</span>
+            <span>&rarr;</span>
+            <span>OAuth 2.0 PKCE</span>
+            <span>&rarr;</span>
+            <span>Singleflight TTL Cache</span>
+            <span>&rarr;</span>
+            <span>app.sprint0.dev/mcp</span>
+          </div>
+
+          <div class="wf-inspector" id="spec-inspector">
+            <span class="mono-id">01. FOCUS &amp; QUICK TRIAGE</span>
+            <p>Shows stories waiting for review, AI approval badges, overdue alerts, and a 1-tap bottom sheet to change status or post comments.</p>
           </div>
         </div>
       </div>
@@ -354,7 +393,7 @@
         <h2>Sprint0 Mobile &mdash; MCP Data Visualizer</h2>
         <p class="sub">Mobile PWA for app.sprint0.dev &bull; Credits: Fiscal Ox</p>
         <ul class="clean-list">
-          <li><strong>What It Is:</strong> A lightweight, zero-dependency mobile UI and MCP data visualizer for checking stories, KPI dashboards, Kanban boards, and comments from Android Chrome.</li>
+          <li><strong>What It Is:</strong> A zero-dependency mobile UI and MCP data visualizer for checking stories, KPI dashboards, Kanban boards, and comments from Android Chrome.</li>
           <li><strong>Architecture:</strong> Built with Node.js OAuth 2.0 PKCE, singleflight MCP caching, TTL reads, and 11 passing mobile E2E tests.</li>
           <li><strong>Credits:</strong> Original <strong>Sprint0</strong> (<a href="https://app.sprint0.dev/" target="_blank" rel="noopener noreferrer">app.sprint0.dev</a>) and its MCP server are built and owned by <strong>Fiscal Ox</strong>.</li>
         </ul>
