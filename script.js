@@ -206,12 +206,40 @@ function updateHud(activeIdx) {
   }
 }
 
+// Word-by-word Storyteller Splitter
+document.querySelectorAll(".story-line").forEach((p) => {
+  const wrapWords = (node) => {
+    if (node.nodeType === Node.TEXT_NODE) {
+      const frag = document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach((part) => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) {
+          frag.appendChild(document.createTextNode(part));
+        } else {
+          const sp = document.createElement("span");
+          sp.className = "w";
+          sp.textContent = part;
+          frag.appendChild(sp);
+        }
+      });
+      node.replaceWith(frag);
+    } else if (node.nodeType === Node.ELEMENT_NODE) {
+      Array.from(node.childNodes).forEach(wrapWords);
+    }
+  };
+  Array.from(p.childNodes).forEach(wrapWords);
+});
+
 const revealObs = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (entry.isIntersecting) {
       entry.target.classList.add("revealed");
       const idx = sections.indexOf(entry.target);
       if (idx >= 0) updateHud(idx);
+      const words = entry.target.querySelectorAll(".story-line .w:not(.on)");
+      words.forEach((w, i) => {
+        setTimeout(() => w.classList.add("on"), i * 32);
+      });
     }
   });
 }, { threshold: 0.28 });

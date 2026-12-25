@@ -313,6 +313,32 @@ mark.hl {
   font-weight: 600;
 }
 
+/* Word-by-word Storyteller Reveal */
+.story-line {
+  margin: 0;
+  font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+  line-height: 1.75;
+  color: var(--muted);
+  max-width: 58ch;
+}
+
+.story-line .w {
+  display: inline-block;
+  opacity: 0.16;
+  transform: translateY(5px);
+  transition: opacity 280ms ease, transform 280ms ease, color 280ms ease;
+}
+
+.story-line .w.on {
+  opacity: 1;
+  transform: translateY(0);
+  color: var(--text);
+}
+
+.story-line mark.hl .w.on {
+  color: var(--text);
+}
+
 .split-reverse .col-art {
   order: -1;
 }
