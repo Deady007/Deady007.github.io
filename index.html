@@ -3,351 +3,170 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mission Control | Viral Parmar Portfolio</title>
-  <meta name="description" content="Personal portfolio for Viral Parmar: Business Analyst, Cybersecurity Candidate, and Full-Stack Systems Engineer in Vadodara, India.">
+  <meta name="color-scheme" content="light dark">
+  <title>Viral Parmar — Product Owner, AI Systems & Cybersecurity</title>
+  <meta name="description" content="Viral Parmar — Product Owner & Business Analyst at Fiscal Ox. Building AI product systems, leading Pharma ERP & LIMS delivery, and exploring cybersecurity & 21 CFR Part 11 compliance.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:ital,wght@0,400..700;1,400..700&family=Host+Grotesk:ital,wght@0,300..800;1,300..800&family=Chakra+Petch:wght@400;600;700&family=Libre+Franklin:wght@700;900&family=Martian+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <script>(function(){const t=localStorage.getItem('hallmark_theme')||'console';document.documentElement.setAttribute('data-theme',t);})();</script>
-  <link rel="stylesheet" href="css/main.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="index.html" class="brand-link">
-        <span class="status-indicator"></span>
-        <span class="brand-name">Viral Parmar</span>
-        <span class="brand-role">Systems & BA</span>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Viral Parmar</span>
       </a>
-
-      <nav class="site-nav" id="site-nav">
-        <a href="index.html" class="nav-link active">Overview</a>
-        <a href="projects.html" class="nav-link ">Projects</a>
-        <a href="compliance.html" class="nav-link ">Compliance & GxP</a>
-        <a href="agile-po.html" class="nav-link ">Agile PO</a>
-        <a href="console.html" class="nav-link ">Terminal</a>
-        <a href="about.html" class="nav-link ">About</a>
-        <a href="themes.html" class="nav-link ">50 Themes</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#facts">Key Facts</a>
+        <a href="#delivery">Product Work</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <a class="btn btn-sm" href="Viral_Parmar_Resume.pdf" download>Resume</a>
       </nav>
-
-      <div class="header-actions">
-        <button type="button" class="theme-trigger-btn" id="theme-trigger-btn" aria-label="Open Hallmark Theme Switcher">
-          <span>Theme:</span>
-          <span class="theme-current-label" id="current-theme-name">Console</span>
-        </button>
-
-        <a href="Viral_Parmar_Resume.pdf" download class="btn btn--sm">Resume</a>
-
-        <button type="button" class="nav-toggle-btn" id="nav-toggle-btn" aria-label="Toggle navigation menu">
-          <span></span><span></span>
-        </button>
-      </div>
     </div>
   </header>
 
-  <!-- Mobile Drawer -->
-  <div class="mobile-nav-backdrop" id="mobile-nav-backdrop"></div>
-  <aside class="mobile-nav-drawer" id="mobile-nav-drawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
-    <div class="mobile-nav-header">
-      <span class="brand-name">Viral Parmar</span>
-      <button type="button" class="theme-drawer-close" id="mobile-nav-close" aria-label="Close menu">✕</button>
-    </div>
-    <div class="mobile-nav-links">
-      <a href="index.html" class="mobile-nav-link active">Overview</a>
-      <a href="projects.html" class="mobile-nav-link ">Projects</a>
-      <a href="compliance.html" class="mobile-nav-link ">Compliance & GxP</a>
-      <a href="agile-po.html" class="mobile-nav-link ">Agile PO</a>
-      <a href="console.html" class="mobile-nav-link ">Terminal</a>
-      <a href="about.html" class="mobile-nav-link ">About</a>
-      <a href="themes.html" class="mobile-nav-link ">50 Themes</a>
-    </div>
-  </aside>
+  <main id="top" class="container">
+    <section class="hero">
+      <p class="eyebrow">Vadodara, India &bull; Product Owner &amp; Business Analyst @ Fiscal Ox</p>
+      <h1>I turn messy workflows into clear, shippable software.</h1>
+      <p class="lead">
+        I lead product requirements, end-to-end UAT, and GxP compliance for Pharma ERP and LIMS platforms at <strong>Fiscal Ox</strong>. Outside delivery, I build AI-assisted product systems and study cybersecurity &amp; access-control design.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#projects">See My Projects</a>
+        <a class="btn" href="https://github.com/Deady007" target="_blank" rel="noopener noreferrer">GitHub (@Deady007)</a>
+        <a class="btn" href="https://linkedin.com/in/parmar-viral-13m711" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </section>
 
-  <!-- Theme Switcher Drawer Modal -->
-  <div class="theme-drawer-backdrop" id="theme-drawer-backdrop"></div>
-  <aside class="theme-drawer" id="theme-drawer" role="dialog" aria-modal="true" aria-label="Hallmark Theme Selector">
-    <div class="theme-drawer-header">
+    <section id="facts" class="section">
+      <div class="section-head">
+        <h2>Key Facts About Me</h2>
+        <p>No fluff — just the real background, domain focus, and how I work.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="tag">Current Role</span>
+          <h3>Product Owner &amp; BA at Fiscal Ox</h3>
+          <p>Owning user stories, UAT sign-offs, production configuration, and client calls across Pharma ERP, LIMS, Asset Hub, and QMS/DMS.</p>
+        </article>
+        <article class="card">
+          <span class="tag">AI &amp; Tooling</span>
+          <h3>AI Product Systems Builder</h3>
+          <p>Built <strong>Atlas</strong> — a personal AI PO copilot connecting Sprint0, Slack, Gmail, Notion, and Obsidian for daily delivery.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Security &amp; Compliance</span>
+          <h3>Cybersecurity &amp; 21 CFR Part 11</h3>
+          <p>Completed the <strong>Tata Group Cybersecurity Analyst Simulation</strong>; focused on RBAC, e-signatures, audit trails, and ALCOA+ data integrity.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Education</span>
+          <h3>BCA — MSU Baroda (2022–2025)</h3>
+          <p>Graduated in Computer Applications from The Maharaja Sayajirao University of Baroda with full-stack &amp; database foundations.</p>
+        </article>
+        <article class="card">
+          <span class="tag">How I Write Specs</span>
+          <h3>Crisp, Testable Stories</h3>
+          <p>Every bug and story uses exact screen paths, real record IDs, expected results, and zero jargon so devs ship without guessing.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Environment</span>
+          <h3>Linux, Git &amp; Automation</h3>
+          <p>Daily Linux user automating cross-PC session sync, browser QA checks, and voice-first workflows with Wispr Flow.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="delivery" class="section">
+      <div class="section-head">
+        <h2>Enterprise Product Delivery</h2>
+        <p>Real systems I help specify, test, and take live.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="card-top">
+            <h3>Suleshvari Pharma (SPPL)</h3>
+            <span class="pill pill-live">Live</span>
+          </div>
+          <p>Production master-data configuration, live issue triage, ZPL-to-HTML label rollout, and compliance documentation support.</p>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <h3>BioCare Labs (BC)</h3>
+            <span class="pill pill-uat">UAT</span>
+          </div>
+          <p>Ran full 7-phase E2E UAT across Laboratory, Asset Hub, Inventory, Purchase, Sales, and Skill Matrix; structured 26 verified fixes.</p>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <h3>Farmsons Paracetamol API</h3>
+            <span class="pill pill-dev">Demo &amp; Dev</span>
+          </div>
+          <p>Mapped RM, intermediate, and FG master data, FEFO lot allocation, batch planning views, and QC retest/COA flows.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="section-head">
+        <h2>Featured Software Projects</h2>
+        <p>Personal &amp; engineering builds on GitHub.</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <div class="card-top">
+            <h3>Atlas — PO &amp; BA Copilot</h3>
+            <span class="mono">Python &bull; MCP &bull; Obsidian</span>
+          </div>
+          <p>Cross-PC workspace linking Sprint0, Notion, Slack, and Gmail with secret-redacted session sync and visual Obsidian context maps.</p>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <h3>PO Assist</h3>
+            <span class="mono">PHP &bull; Laravel &bull; JWT</span>
+          </div>
+          <p>Multi-tenant PO &amp; operations backbone with RBAC middleware, transaction-safe sequence generators, and full audit logging.</p>
+          <a class="link" href="https://github.com/Deady007/po-assist" target="_blank" rel="noopener noreferrer">View repository &rarr;</a>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <h3>HBP-v3 — HealthBase Palliative Care</h3>
+            <span class="mono">Laravel &bull; Blade</span>
+          </div>
+          <p>Healthcare platform built with Deepak Foundation context to manage patient records, caregiver coordination, and care workflows.</p>
+          <a class="link" href="https://github.com/Deady007/HBP-v3" target="_blank" rel="noopener noreferrer">View repository &rarr;</a>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <h3>CoreKit E-Commerce</h3>
+            <span class="mono">TypeScript</span>
+          </div>
+          <p>Modular e-commerce platform currently slated for bug cleanup, stability fixes, and a cleaner UI pass.</p>
+          <a class="link" href="https://github.com/Deady007/CoreKit" target="_blank" rel="noopener noreferrer">View repository &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact-box">
       <div>
-        <h3 class="theme-drawer-title">Hallmark 50 Themes</h3>
-        <p class="theme-drawer-desc">Select any of the 50 Hallmark design themes to apply across the entire site instantly.</p>
+        <h2>Let's Connect</h2>
+        <p>Open to conversations around Product Ownership, AI tooling, Pharma/LIMS workflows, and Cybersecurity.</p>
       </div>
-      <button type="button" class="theme-drawer-close" id="theme-drawer-close" aria-label="Close theme switcher">✕</button>
-    </div>
-
-    <div class="theme-drawer-controls">
-      <input type="text" id="theme-search" class="theme-search-input" placeholder="Search themes, fonts, genres...">
-      <div class="theme-genre-tabs" id="theme-genre-tabs">
-        <button class="genre-tab active" data-genre="all">All (50)</button>
-        <button class="genre-tab" data-genre="modern-minimal">Modern Minimal (12)</button>
-        <button class="genre-tab" data-genre="editorial">Editorial (20)</button>
-        <button class="genre-tab" data-genre="atmospheric">Atmospheric (9)</button>
-        <button class="genre-tab" data-genre="playful">Playful (9)</button>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:parmarviral397@gmail.com">parmarviral397@gmail.com</a>
+        <a class="btn" href="https://github.com/Deady007" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn" href="https://linkedin.com/in/parmar-viral-13m711" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
-    </div>
-
-    <div class="theme-drawer-grid" id="theme-drawer-grid"></div>
-
-    <div class="theme-drawer-footer">
-      <button type="button" class="btn btn--sm" id="random-theme-btn">Pick Random Theme</button>
-      <a href="themes.html" class="link-discrete" style="font-size: 0.8125rem; color: var(--color-muted);">Browse 50 themes directory</a>
-    </div>
-  </aside>
-
-  <main id="main-content">
-    
-  <!-- Hero Section with Live Telemetry -->
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <h1 class="hero-title">Viral Parmar</h1>
-        <div class="hero-subhead">Business analyst, cybersecurity candidate, and full-stack systems engineer</div>
-
-        <div class="hero-badge">
-          <span class="status-indicator"></span>
-          <span>Available for business analyst and cybersecurity analyst roles</span>
-        </div>
-
-        <p class="hero-lead">
-          Translating enterprise requirements into deterministic stories, electronic records, and access-governed workflows.
-        </p>
-
-        <div class="hero-cta">
-          <a href="projects.html" class="btn btn--primary">View projects</a>
-          <a href="compliance.html" class="btn">Security matrix</a>
-          <a href="console.html" class="btn">Launch terminal</a>
-        </div>
-      </div>
-
-      <!-- Telemetry Card -->
-      <div class="surface">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-md);">
-          <span class="measured" style="font-size: 0.8125rem;">Live system telemetry</span>
-          <span class="chip chip--accent">BCA 2025</span>
-        </div>
-
-        <div class="telemetry-grid">
-          <div class="telemetry-item">
-            <div class="telemetry-num measured">50+</div>
-            <div class="telemetry-label">GitHub repositories (@Deady007)</div>
-          </div>
-          <div class="telemetry-item">
-            <div class="telemetry-num measured">95.7%</div>
-            <div class="telemetry-label">SPPL ERP completion (178/186)</div>
-          </div>
-          <div class="telemetry-item">
-            <div class="telemetry-num measured">100%</div>
-            <div class="telemetry-label">LinQ HRMS delivery (176 stories)</div>
-          </div>
-          <div class="telemetry-item">
-            <div class="telemetry-num measured">28 Tests</div>
-            <div class="telemetry-label">PO Copilot unit suite (0.895s)</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Blueprint Architectural Dimension Section -->
-  <section class="section">
-    <div class="container">
-      <div class="blueprint-dossier">
-        <div class="blueprint-meta-bar">
-          <span>Specification Drawing: VP-ARCH-2026</span>
-          <span>Scale: 1:1 Production Release</span>
-          <span>Status: Verified</span>
-        </div>
-
-        <figure class="span__fig">
-          <p class="span__value"><span class="span__n">354</span> Enterprise stories</p>
-          <div class="dim" aria-hidden="true"><span class="dim__line"></span></div>
-          <figcaption class="span__ends">
-            <span class="num">SPPL-01 (Jul 2025)</span>
-            <span>Batch manufacturing, biometric coupling, SQLite WAL</span>
-            <span class="num">LN-108 (Oct 2026)</span>
-          </figcaption>
-        </figure>
-
-        <div class="blueprint-bento">
-          <figure class="bento-photo-card">
-            <img src="photos/virginia-tech-data-center-1920.jpg" width="1920" height="1080" alt="Server racks inside an enterprise data facility" loading="lazy">
-            <div class="bento-photo-overlay">
-              <b>Infrastructure &amp; Audit Trail Persistence</b>: Secure database transactions and automated backups.
-            </div>
-          </figure>
-
-          <div class="bento-tile-card">
-            <div>
-              <h2 style="font-size: clamp(1.5rem, 2.5vw, 2.25rem); font-family: var(--font-display); margin-bottom: var(--space-xs);">Regulatory Blueprint</h2>
-              <p>US FDA 21 CFR Part 11, EU GMP Annex 11, and ALCOA+ standards mapped across pharmaceutical workflows.</p>
-            </div>
-            <a href="projects.html" class="btn btn--sm">Inspect blueprints</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Pinned Chapter: Scroll-Choreographed Delivery Pipeline -->
-  <section class="chapter-track">
-    <div class="container chapter-sticky">
-      <h2 class="section-title">Deterministic systems engineering pipeline</h2>
-      <p class="section-desc">Four qualification milestones executing from operational requirement to production verification.</p>
-
-      <div class="chapter-steps">
-        <div class="chapter-step-card">
-          <div class="chapter-step-num">01</div>
-          <div class="chapter-step-title">Requirements &amp; Backlog</div>
-          <div class="chapter-step-desc">Decomposing complex plant workflows into developer-ready requirement stories, form matrices, and acceptance criteria.</div>
-        </div>
-        <div class="chapter-step-card">
-          <div class="chapter-step-num">02</div>
-          <div class="chapter-step-title">Architectural Blueprint</div>
-          <div class="chapter-step-desc">Enforcing 21 CFR Part 11 electronic records, biometric punch coupling, and SQLite WAL database schemas.</div>
-        </div>
-        <div class="chapter-step-card">
-          <div class="chapter-step-num">03</div>
-          <div class="chapter-step-title">Protocol Execution</div>
-          <div class="chapter-step-desc">Validating batch records (MPCR to BPCR), quarantine gates, and executing 28 automated test assertions in 0.895s.</div>
-        </div>
-        <div class="chapter-step-card">
-          <div class="chapter-step-num">04</div>
-          <div class="chapter-step-title">Production Release</div>
-          <div class="chapter-step-desc">Delivering 178 SPPL and 176 LinQ production stories with gapless audit logs and zero unverified assumptions.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Brutal Stance & High-Impact Directives Section -->
-  <section class="section brutal-block-section">
-    <div class="container">
-      <h2 class="brutal-stance-h">Zero compromise on data integrity: 21 CFR Part 11 and ISO 27001 audit trails are law.</h2>
-
-      <ol class="brutal-index">
-        <li>
-          <span class="brutal-index-n">01</span>
-          <span class="brutal-index-title">Immutable Audit Trail</span>
-          <span class="brutal-index-desc">Computer-generated timestamps recording actor ID, old value, and new value on every critical state modification.</span>
-        </li>
-        <li>
-          <span class="brutal-index-n">02</span>
-          <span class="brutal-index-title">Dual Electronic Signatures</span>
-          <span class="brutal-index-desc">Non-repudiable credentials binding authorship and approval to regulatory batch records and SOP deviations.</span>
-        </li>
-        <li>
-          <span class="brutal-index-n">03</span>
-          <span class="brutal-index-title">QA Quarantine Lock</span>
-          <span class="brutal-index-desc">Automatic hard inventory block preventing repack dispensing before quality assurance release sign-off.</span>
-        </li>
-        <li>
-          <span class="brutal-index-n">04</span>
-          <span class="brutal-index-title">Biometric Coupling</span>
-          <span class="brutal-index-desc">Direct hardware punch log validation preventing manual attendance inflation and unauthorized overtime.</span>
-        </li>
-      </ol>
-
-      <dl class="brutal-cells">
-        <div class="brutal-cell brutal-cell-lead">
-          <dt>Delivered Stories</dt>
-          <dd>354</dd>
-        </div>
-        <div class="brutal-cell">
-          <dt>Automated Tests</dt>
-          <dd>28</dd>
-        </div>
-        <div class="brutal-cell">
-          <dt>Hallucinations</dt>
-          <dd>0</dd>
-        </div>
-        <div class="brutal-cell">
-          <dt>LinQ Delivery</dt>
-          <dd>100%</dd>
-        </div>
-      </dl>
-
-      <div class="brutal-pair">
-        <figure class="brutal-figure">
-          <img src="photos/csiro-scienceimage-11401-csiro-researcher-with-pipette-1280.jpg" width="1280" height="853" alt="Scientist operating laboratory pipette equipment" loading="lazy">
-          <figcaption class="brutal-figure-cap"><b>GxP Compliance</b>Laboratory testing and batch release validation.</figcaption>
-        </figure>
-        <figure class="brutal-figure">
-          <img src="photos/beach-please-2022-crowd-stage-lights-night-performance-1920.jpg" width="1920" height="1282" alt="Auditorium stage lighting under night performance" loading="lazy">
-          <figcaption class="brutal-figure-cap"><b>High Availability</b>Production scale under peak transactional load.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- Interactive Terminal & ASCII Hare Showcase Section -->
-  <section class="section" style="border-top: var(--rule-hair, 1px) solid var(--color-rule);">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">Telemetry console &amp; terminal hare animator</h2>
-        <p class="section-desc">Interactive CLI paired with dynamic ASCII glyph character rendering and pointer lighting.</p>
-      </div>
-
-      <div class="hare-telemetry-container">
-        <!-- Terminal Column -->
-        <div class="terminal-window" id="portfolio-terminal">
-          <div class="terminal-bar">
-            <span class="measured">viral@security-audit-console: ~</span>
-            <span class="chip chip--accent" style="font-size: 0.6875rem;">Online</span>
-          </div>
-          <div class="terminal-body" style="min-height: 380px;">
-            <div class="terminal-output">
-              <div>Viral Parmar Systems &amp; Security Console [Version 2.0.0]</div>
-              <div>Type <span style="color: var(--color-accent); font-weight: 600;">help</span> to inspect available commands.</div>
-              <div>Type <span style="color: var(--color-accent); font-weight: 600;">hare</span> to trigger interactive glyph burst.</div>
-              <div>Type <span style="color: var(--color-accent); font-weight: 600;">theme &lt;slug&gt;</span> to test any of the 50 Hallmark themes.</div>
-            </div>
-            <form class="terminal-form">
-              <span class="prompt-tag">guest@vp-portfolio:~$</span>
-              <input type="text" class="terminal-input" placeholder="help, hare, audit --project sppl, theme brutal..." autocomplete="off" spellcheck="false">
-            </form>
-          </div>
-        </div>
-
-        <!-- Terminal ASCII Hare Canvas -->
-        <div>
-          <div class="art-box art" data-art="hare" aria-label="Terminal hare character rendered in dotfile glyphs">
-            <canvas></canvas>
-            <div class="art-badge">ASCII Hare Telemetry</div>
-          </div>
-          <p style="font-size: 0.75rem; color: var(--color-muted); margin-top: var(--space-xs); text-align: center;">
-            Hover pointer over the canvas to illuminate glyph characters and active heat maps.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
+    </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <span style="font-weight: 600; color: var(--color-ink);">Viral Parmar</span>
-        <span style="margin-inline: 8px;">(Vadodara, Gujarat, India)</span>
-        <span class="measured">parmarviral397@gmail.com</span>
-        <div style="font-size: 0.75rem; color: var(--color-muted); margin-top: var(--space-xs);">
-          Photographs: Christopher Bowns (CC BY-SA 2.0), Morgan Brown, CSIRO (CC BY 3.0), PinkBeachPlanet (CC BY-SA 4.0).
-        </div>
-      </div>
-
-      <div class="footer-links">
-        <a href="https://github.com/Deady007" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://linkedin.com/in/parmar-viral-13m711" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="tel:6351493983">+91 6351493983</a>
-        <a href="Viral_Parmar_Resume.pdf" download>Resume</a>
-      </div>
-    </div>
+  <footer class="container footer">
+    <span>Viral Parmar &bull; Vadodara, Gujarat, India</span>
+    <span>Built clean with zero theme bloat.</span>
   </footer>
-
-  <script src="js/themes-data.js"></script>
-  <script src="js/theme-switcher.js"></script>
-  <script src="js/art.js"></script>
-  <script src="js/terminal-art.js"></script>
-  <script src="js/console.js"></script>
 </body>
 </html>
