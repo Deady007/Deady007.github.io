@@ -32,8 +32,27 @@
   </header>
 
   <main id="top" class="wrap">
-    <!-- Flying Typewriter Companion -->
-    <div class="companion" id="companion" aria-hidden="true"><span></span></div>
+    <!-- Pixelated Pet Companion (crispEdges SVG sprite) -->
+    <div class="companion" id="companion" aria-hidden="true">
+      <svg viewBox="0 0 16 16" width="28" height="28" shape-rendering="crispEdges">
+        <!-- Ears -->
+        <rect x="3" y="1" width="2" height="3" fill="currentColor"/>
+        <rect x="11" y="1" width="2" height="3" fill="currentColor"/>
+        <!-- Head & Body -->
+        <rect x="3" y="4" width="10" height="7" fill="currentColor"/>
+        <rect x="4" y="11" width="8" height="3" fill="currentColor"/>
+        <!-- Eyes -->
+        <rect x="5" y="6" width="2" height="2" fill="#090808"/>
+        <rect x="9" y="6" width="2" height="2" fill="#090808"/>
+        <!-- Blush / Cheek -->
+        <rect x="4" y="8" width="1" height="1" fill="#f4f4f6"/>
+        <rect x="11" y="8" width="1" height="1" fill="#f4f4f6"/>
+        <!-- Tail & Feet -->
+        <rect x="1" y="9" width="2" height="2" fill="currentColor"/>
+        <rect x="4" y="14" width="2" height="2" fill="currentColor"/>
+        <rect x="10" y="14" width="2" height="2" fill="currentColor"/>
+      </svg>
+    </div>
     <!-- Live Right-Side Glowing Scroll Rail -->
     <aside class="scroll-rail" aria-label="Section Progress">
       <div class="rail-track"><div class="rail-fill" id="rail-fill"></div></div>

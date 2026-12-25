@@ -252,11 +252,10 @@ function moveCompanionTo(el) {
   if (!companion || !el) return;
   const r = el.getBoundingClientRect();
   if (r.top < 0 || r.bottom > window.innerHeight) {
-    companion.classList.remove("active");
-    return;
+    window.scrollTo({ top: Math.max(0, window.scrollY + r.top - window.innerHeight * 0.45), behavior: "smooth" });
   }
   companion.classList.add("active");
-  companion.style.transform = `translate3d(${Math.round(r.right + 4)}px, ${Math.round(r.top + 2)}px, 0)`;
+  companion.style.transform = `translate3d(${Math.round(r.right + 6)}px, ${Math.round(r.top - 4)}px, 0)`;
 }
 
 function typeChapter(secIdx) {
@@ -279,14 +278,30 @@ function typeChapter(secIdx) {
       unlockedUpTo = Math.max(unlockedUpTo, secIdx + 1);
       applyLocks();
       if (companion) companion.classList.remove("active");
+      // Smoothly advance to the newly unlocked next chapter after a brief pause
+      if (secIdx + 1 < sections.length) {
+        setTimeout(() => {
+          sections[secIdx + 1].scrollIntoView({ behavior: "smooth" });
+        }, 650);
+      }
       return;
     }
     const w = words[wIdx];
     w.classList.add("on");
     moveCompanionTo(w);
     wIdx++;
-  }, 85);
+  }, 165);
 }
+
+// Hard scroll-clamp so user cannot scroll past the active locked chapter
+window.addEventListener("scroll", () => {
+  if (unlockedUpTo < sections.length - 1) {
+    const maxAllowedY = Math.max(0, sections[unlockedUpTo].offsetTop - 68);
+    if (window.scrollY > maxAllowedY + 8) {
+      window.scrollTo({ top: maxAllowedY, behavior: "instant" });
+    }
+  }
+}, { passive: true });
 
 applyLocks();
 

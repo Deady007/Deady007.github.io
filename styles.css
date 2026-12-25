@@ -324,9 +324,9 @@ mark.hl {
 
 .story-line .w {
   display: inline-block;
-  opacity: 0.08;
-  transform: translateY(4px);
-  transition: opacity 220ms ease, transform 220ms ease, color 220ms ease;
+  opacity: 0.06;
+  transform: translateY(6px);
+  transition: opacity 460ms cubic-bezier(0.22, 1, 0.36, 1), transform 460ms cubic-bezier(0.22, 1, 0.36, 1), color 460ms ease;
 }
 
 .story-line .w.on {
@@ -339,24 +339,32 @@ mark.hl {
   color: var(--text);
 }
 
-/* Flying Typewriter Companion */
+/* Pixelated Pet Companion */
 .companion {
   position: fixed;
   top: 0;
   left: 0;
-  width: 10px;
-  height: 22px;
-  border-radius: 3px;
-  background: var(--accent);
-  box-shadow: 0 0 14px var(--accent), 0 0 28px color-mix(in srgb, var(--accent) 50%, transparent);
+  width: 28px;
+  height: 28px;
+  color: var(--accent);
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--accent) 70%, transparent));
   pointer-events: none;
   z-index: 40;
   opacity: 0;
-  transition: transform 95ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), opacity 250ms ease;
+}
+
+.companion svg {
+  animation: pet-hop 360ms steps(2) infinite;
 }
 
 .companion.active {
   opacity: 1;
+}
+
+@keyframes pet-hop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
 }
 
 /* Sequential Chapter Locking until previous chapter finishes typing once */
