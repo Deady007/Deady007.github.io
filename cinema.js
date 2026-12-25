@@ -145,10 +145,12 @@ function updateStoryOverlay(frame) {
   tlSteps.forEach((b, i) => b.classList.toggle("active", i === idx));
 
   const localT = (frame - u.start) / Math.max(1, u.end - u.start);
-  const edgeFade = Math.min(1, localT * 6, (1 - localT) * 6 + (u === universes[universes.length - 1] ? 1 : 0));
-  const scale = 0.94 + Math.min(1, localT) * 0.06;
+  const fadeIn = idx === 0 ? 1 : Math.min(1, localT * 7);
+  const fadeOut = idx === universes.length - 1 ? 1 : Math.min(1, (1 - localT) * 7);
+  const edgeFade = Math.min(fadeIn, fadeOut);
+  const scale = 0.95 + Math.min(1, localT) * 0.05;
   if (hudStory) {
-    hudStory.style.opacity = String(Math.max(0.18, Math.min(1, edgeFade)));
+    hudStory.style.opacity = String(Math.max(0.25, Math.min(1, edgeFade)));
     hudStory.style.transform = `scale(${scale.toFixed(3)})`;
   }
 
