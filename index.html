@@ -33,26 +33,74 @@
   </header>
 
   <main id="top" class="wrap">
-    <!-- Pixelated Pet Companion (crispEdges SVG sprite) -->
+    <!-- Pixelated Companion + Sparkle Particle Layer -->
+    <canvas class="fx-canvas" id="fx-canvas" aria-hidden="true"></canvas>
     <div class="companion" id="companion" aria-hidden="true">
-      <svg viewBox="0 0 16 16" width="46" height="46" shape-rendering="crispEdges">
-        <!-- Ears -->
+      <svg id="companion-svg" viewBox="0 0 16 16" width="46" height="46" shape-rendering="crispEdges">
         <rect x="3" y="1" width="2" height="3" fill="currentColor"/>
         <rect x="11" y="1" width="2" height="3" fill="currentColor"/>
-        <!-- Head & Body -->
         <rect x="3" y="4" width="10" height="7" fill="currentColor"/>
         <rect x="4" y="11" width="8" height="3" fill="currentColor"/>
-        <!-- Eyes -->
         <rect x="5" y="6" width="2" height="2" fill="#090808"/>
         <rect x="9" y="6" width="2" height="2" fill="#090808"/>
-        <!-- Blush / Cheek -->
         <rect x="4" y="8" width="1" height="1" fill="#f4f4f6"/>
         <rect x="11" y="8" width="1" height="1" fill="#f4f4f6"/>
-        <!-- Tail & Feet -->
         <rect x="1" y="9" width="2" height="2" fill="currentColor"/>
         <rect x="4" y="14" width="2" height="2" fill="currentColor"/>
         <rect x="10" y="14" width="2" height="2" fill="currentColor"/>
       </svg>
+    </div>
+
+    <!-- Bottom-Right Companion & Playback Studio Flyout -->
+    <div class="studio-dock">
+      <div class="studio-flyout hidden" id="studio-flyout" role="dialog" aria-label="Storyteller Controls">
+        <div class="studio-head">
+          <span>COMPANION_CONFIG</span>
+          <button type="button" class="studio-close" id="studio-close" aria-label="Close settings">&times;</button>
+        </div>
+
+        <div class="studio-group">
+          <span class="studio-lbl">SPEED</span>
+          <div class="studio-row" id="speed-btns">
+            <button type="button" class="tab-btn" data-speed="1.8">0.5x</button>
+            <button type="button" class="tab-btn active" data-speed="1">1x</button>
+            <button type="button" class="tab-btn" data-speed="0.5">2x</button>
+            <button type="button" class="tab-btn" data-speed="0.22">4x</button>
+          </div>
+        </div>
+
+        <div class="studio-group">
+          <span class="studio-lbl">COMPANION</span>
+          <div class="studio-row" id="pet-btns">
+            <button type="button" class="tab-btn active" data-pet="fox">FOX</button>
+            <button type="button" class="tab-btn" data-pet="ghost">GHOST</button>
+            <button type="button" class="tab-btn" data-pet="spark">STAR</button>
+            <button type="button" class="tab-btn" data-pet="pen">PEN</button>
+          </div>
+        </div>
+
+        <div class="studio-group">
+          <span class="studio-lbl">EFFECTS</span>
+          <div class="studio-row" id="fx-btns">
+            <button type="button" class="tab-btn active" data-fx="glow">GLOW</button>
+            <button type="button" class="tab-btn active" data-fx="glitter">GLITTER</button>
+            <button type="button" class="tab-btn" data-fx="trail">SOFT</button>
+          </div>
+        </div>
+
+        <div class="studio-group">
+          <span class="studio-lbl">CHAPTER CONTROLS</span>
+          <div class="studio-row">
+            <button type="button" class="tab-btn" id="skip-line-btn">SKIP CHAPTER &rarr;</button>
+            <button type="button" class="tab-btn" id="unlock-all-btn">SKIP ALL</button>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="studio-trigger" id="studio-trigger" aria-expanded="false" aria-controls="studio-flyout">
+        <span>&#9881;</span>
+        <span>FX &amp; SPEED</span>
+      </button>
     </div>
     <!-- Live Right-Side Glowing Scroll Rail -->
     <aside class="scroll-rail" aria-label="Section Progress">

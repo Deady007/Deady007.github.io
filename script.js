@@ -301,6 +301,7 @@ document.querySelectorAll(".story-line").forEach((p) => {
 });
 
 // 60+ FPS VSync Storyteller & Companion Spring Loop
+// 60+ FPS VSync Storyteller, Pixel Pets, Glitter Canvas & Config Flyout
 let petX = window.innerWidth * 0.5;
 let petY = window.innerHeight * 0.4;
 let targetPetDocX = petX;
@@ -309,21 +310,95 @@ let petActive = false;
 let petReturning = false;
 let lastFrameT = performance.now();
 
+let speedScale = 1;
+const fx = { glow: true, glitter: true, trail: false };
+
+const companionSprites = {
+  fox: `
+    <rect x="3" y="1" width="2" height="3" fill="currentColor"/>
+    <rect x="11" y="1" width="2" height="3" fill="currentColor"/>
+    <rect x="3" y="4" width="10" height="7" fill="currentColor"/>
+    <rect x="4" y="11" width="8" height="3" fill="currentColor"/>
+    <rect x="5" y="6" width="2" height="2" fill="#090808"/>
+    <rect x="9" y="6" width="2" height="2" fill="#090808"/>
+    <rect x="4" y="8" width="1" height="1" fill="#f4f4f6"/>
+    <rect x="11" y="8" width="1" height="1" fill="#f4f4f6"/>
+    <rect x="1" y="9" width="2" height="2" fill="currentColor"/>
+    <rect x="4" y="14" width="2" height="2" fill="currentColor"/>
+    <rect x="10" y="14" width="2" height="2" fill="currentColor"/>
+  `,
+  ghost: `
+    <rect x="4" y="2" width="8" height="2" fill="currentColor"/>
+    <rect x="3" y="4" width="10" height="8" fill="currentColor"/>
+    <rect x="3" y="12" width="2" height="2" fill="currentColor"/>
+    <rect x="7" y="12" width="2" height="2" fill="currentColor"/>
+    <rect x="11" y="12" width="2" height="2" fill="currentColor"/>
+    <rect x="5" y="6" width="2" height="2" fill="#090808"/>
+    <rect x="9" y="6" width="2" height="2" fill="#090808"/>
+  `,
+  spark: `
+    <rect x="7" y="1" width="2" height="14" fill="currentColor"/>
+    <rect x="1" y="7" width="14" height="2" fill="currentColor"/>
+    <rect x="4" y="4" width="8" height="8" fill="currentColor"/>
+    <rect x="6" y="6" width="4" height="4" fill="#f4f4f6"/>
+  `,
+  pen: `
+    <rect x="11" y="1" width="3" height="3" fill="currentColor"/>
+    <rect x="9" y="3" width="3" height="3" fill="currentColor"/>
+    <rect x="7" y="5" width="3" height="3" fill="currentColor"/>
+    <rect x="5" y="7" width="3" height="3" fill="currentColor"/>
+    <rect x="3" y="9" width="3" height="3" fill="currentColor"/>
+    <rect x="2" y="12" width="2" height="2" fill="#f4f4f6"/>
+  `
+};
+
+// Glitter Sparkle Canvas Particle System
+const fxCanvas = document.getElementById("fx-canvas");
+const fxCtx = fxCanvas ? fxCanvas.getContext("2d") : null;
+const particles = [];
+
+function resizeFx() {
+  if (!fxCanvas) return;
+  fxCanvas.width = window.innerWidth;
+  fxCanvas.height = window.innerHeight;
+}
+window.addEventListener("resize", resizeFx);
+resizeFx();
+
+function spawnGlitter(x, y, count = 3) {
+  if (!fx.glitter || !fxCtx) return;
+  for (let i = 0; i < count; i++) {
+    particles.push({
+      x: x + (Math.random() - 0.5) * 14,
+      y: y + (Math.random() - 0.5) * 14,
+      vx: (Math.random() - 0.5) * 55,
+      vy: -20 - Math.random() * 45,
+      life: 0.55 + Math.random() * 0.35,
+      maxLife: 0.9,
+      size: 2 + Math.floor(Math.random() * 3)
+    });
+  }
+}
+
+document.body.classList.add("fx-glow");
+
 function setCompanionTarget(el, isStartOfLine = false) {
   if (!el) return;
   const r = el.getBoundingClientRect();
-  targetPetDocX = isStartOfLine ? r.left - 18 : r.right + 6;
+  targetPetDocX = Math.max(8, Math.min(window.innerWidth - 52, isStartOfLine ? r.left - 18 : r.right + 6));
   targetPetDocY = r.top + window.scrollY - 16;
   if (!autoScrolling && (r.top < 84 || r.bottom > window.innerHeight - 64)) {
     const targetY = Math.max(0, Math.min(getMaxAllowedY(), window.scrollY + r.top - window.innerHeight * 0.42));
     smoothScrollTo(targetY, 550);
   }
+  if (!isStartOfLine) spawnGlitter(r.right + 4, r.top + 8, 2);
 }
 
 function getCharDelay(ch) {
-  if (/[.!?—]/.test(ch)) return 310;
-  if (/[,;:]/.test(ch)) return 185;
-  return 54;
+  let base = 54;
+  if (/[.!?—]/.test(ch)) base = 310;
+  else if (/[,;:]/.test(ch)) base = 185;
+  return base * speedScale;
 }
 
 function petLoop(now) {
@@ -332,15 +407,106 @@ function petLoop(now) {
 
   if (companion && petActive) {
     const targetViewY = targetPetDocY - window.scrollY;
-    const rate = petReturning ? 7.5 : 16; // Smooth calm glide on carriage returns & section flights
+    const rate = petReturning ? 7.5 : 16;
     const ease = 1 - Math.exp(-rate * dt);
     petX += (targetPetDocX - petX) * ease;
     petY += (targetViewY - petY) * ease;
     companion.style.transform = `translate3d(${petX.toFixed(1)}px, ${petY.toFixed(1)}px, 0)`;
   }
+
+  if (fxCtx && fxCanvas) {
+    fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.life -= dt;
+      if (p.life <= 0) {
+        particles.splice(i, 1);
+        continue;
+      }
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      fxCtx.globalAlpha = Math.max(0, p.life / p.maxLife);
+      fxCtx.fillStyle = p.size > 3 ? "#f4f4f6" : "#60a5fa";
+      fxCtx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
+    }
+    fxCtx.globalAlpha = 1;
+  }
+
   requestAnimationFrame(petLoop);
 }
 requestAnimationFrame(petLoop);
+
+// Studio Flyout Controls (Speed, Companion Sprite, FX Toggles, Skip Chapter / All)
+const studioTrigger = document.getElementById("studio-trigger");
+const studioFlyout = document.getElementById("studio-flyout");
+const studioClose = document.getElementById("studio-close");
+const companionSvg = document.getElementById("companion-svg");
+
+if (studioTrigger && studioFlyout) {
+  studioTrigger.addEventListener("click", () => {
+    const hidden = studioFlyout.classList.toggle("hidden");
+    studioTrigger.setAttribute("aria-expanded", String(!hidden));
+  });
+}
+if (studioClose && studioFlyout && studioTrigger) {
+  studioClose.addEventListener("click", () => {
+    studioFlyout.classList.add("hidden");
+    studioTrigger.setAttribute("aria-expanded", "false");
+  });
+}
+
+document.querySelectorAll("#speed-btns .tab-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#speed-btns .tab-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    speedScale = Number(btn.dataset.speed) || 1;
+  });
+});
+
+document.querySelectorAll("#pet-btns .tab-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#pet-btns .tab-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    const sprite = companionSprites[btn.dataset.pet];
+    if (companionSvg && sprite) companionSvg.innerHTML = sprite;
+  });
+});
+
+document.querySelectorAll("#fx-btns .tab-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const key = btn.dataset.fx;
+    fx[key] = !fx[key];
+    btn.classList.toggle("active", fx[key]);
+    document.body.classList.toggle("fx-glow", fx.glow);
+    document.body.classList.toggle("fx-soft", fx.trail);
+    if (companion) companion.classList.toggle("no-glow", !fx.glow);
+  });
+});
+
+function skipCurrentChapter() {
+  const cur = getCurrentSectionIndex();
+  const targetIdx = activeTypingIdx ?? Math.min(cur, unlockedUpTo);
+  const sec = sections[targetIdx];
+  if (!sec || targetIdx === 0) return;
+
+  activeTypingIdx = null;
+  typedDone.add(targetIdx);
+  sec.querySelectorAll(".story-line .c").forEach((c) => c.classList.add("on"));
+  sec.querySelectorAll(".story-line mark.hl .word-wrap").forEach((w) => w.classList.add("lit"));
+  unlockedUpTo = Math.max(unlockedUpTo, targetIdx + 1);
+  applyLocks();
+  if (targetIdx + 1 < sections.length) {
+    flyCompanionToSection(targetIdx + 1, () => typeChapter(targetIdx + 1));
+  } else {
+    petActive = false;
+    if (companion) companion.classList.remove("active");
+  }
+}
+
+const skipLineBtn = document.getElementById("skip-line-btn");
+if (skipLineBtn) skipLineBtn.addEventListener("click", skipCurrentChapter);
+const unlockAllBtn = document.getElementById("unlock-all-btn");
+if (unlockAllBtn) unlockAllBtn.addEventListener("click", skipAllChapters);
 
 function flyCompanionToSection(nextIdx, callback) {
   const sec = sections[nextIdx];
@@ -422,7 +588,7 @@ function typeChapter(secIdx) {
         pausedForReturn = true;
         petReturning = true;
         setCompanionTarget(chEl, true);
-        nextAt = now + 420;
+        nextAt = now + 420 * Math.max(0.3, speedScale);
         requestAnimationFrame(frame);
         return;
       }

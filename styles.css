@@ -25,6 +25,7 @@ html {
 
 body {
   margin: 0;
+  overflow-x: hidden;
   background-color: var(--bg);
   background-image:
     linear-gradient(to right, color-mix(in srgb, var(--text) 4%, transparent) 1px, transparent 1px),
@@ -395,6 +396,127 @@ mark.hl {
 
 .companion.active {
   opacity: 1;
+}
+
+.companion.no-glow {
+  filter: none;
+}
+
+.fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  pointer-events: none;
+  z-index: 39;
+}
+
+/* Soft Glow Mode on Story Words */
+body.fx-glow .story-line .c.on {
+  text-shadow: 0 0 12px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+body.fx-soft .story-line .c {
+  transition-duration: 460ms;
+}
+
+/* Bottom-Right Studio Flyout */
+.studio-dock {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 60;
+  display: grid;
+  justify-items: end;
+  gap: 0.75rem;
+}
+
+.studio-trigger {
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.58rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: var(--bg);
+  color: var(--accent);
+  cursor: pointer;
+  box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 28%, transparent);
+  transition: background-color 140ms ease, color 140ms ease, transform 140ms ease;
+}
+
+.studio-trigger:hover {
+  background: var(--accent);
+  color: var(--bg);
+  transform: translateY(-2px);
+}
+
+.studio-flyout {
+  width: min(320px, calc(100vw - 2.5rem));
+  padding: 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--bg) 94%, var(--text) 6%);
+  backdrop-filter: blur(14px);
+  display: grid;
+  gap: 1rem;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+}
+
+.studio-flyout.hidden {
+  display: none;
+}
+
+.studio-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  padding-bottom: 0.55rem;
+  border-bottom: 1px dashed var(--line);
+}
+
+.studio-close {
+  font-family: inherit;
+  font-size: 1.1rem;
+  line-height: 1;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.studio-close:hover {
+  color: var(--text);
+}
+
+.studio-group {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.studio-lbl {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.studio-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.studio-row .tab-btn {
+  font-size: 0.72rem;
+  padding: 0.35rem 0.65rem;
 }
 
 @keyframes pet-hop {
@@ -1251,37 +1373,93 @@ main > section.revealed .col-art {
 }
 
 @media (max-width: 960px) {
+  .wrap {
+    width: calc(100% - 2rem);
+  }
+
   .split {
     min-height: auto;
     grid-template-columns: 1fr;
-    gap: 2.25rem;
-    padding: 3.5rem 0;
+    gap: 2rem;
+    padding: 3rem 0;
   }
 
   .split-reverse .col-art {
     order: 0;
   }
 
-  .stepper-rail,
   .wireframe-grid {
     grid-template-columns: 1fr 1fr;
   }
-
-  .trace-row {
-    grid-template-columns: 2.5rem 1fr;
-  }
-
-  .trace-desc {
-    grid-column: 2;
-  }
 }
 
-@media (max-width: 560px) {
-  .stepper-rail,
+@media (max-width: 680px) {
+  .topbar-row {
+    min-height: 54px;
+    padding: 0.6rem 0;
+    gap: 0.55rem;
+  }
+
+  .nav {
+    width: 100%;
+    gap: 0.75rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 0.2rem;
+    flex-wrap: nowrap;
+  }
+
+  .nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav a {
+    white-space: nowrap;
+    font-size: 0.76rem;
+  }
+
+  .hud-meter {
+    margin-left: auto;
+  }
+
+  .skip-btn {
+    display: none;
+  }
+
+  .ring-stage {
+    width: min(320px, 84vw);
+  }
+
+  .cover-pillars {
+    font-size: 0.74rem;
+    gap: 0.6rem 1rem;
+    text-align: center;
+  }
+
+  .open-object,
+  .hero-object {
+    padding: 1.15rem;
+    gap: 1.15rem;
+  }
+
   .wf-branch,
   .wireframe-grid,
-  .index-lines > div,
   .spec-table > div {
     grid-template-columns: 1fr;
+  }
+
+  .companion svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  .companion {
+    width: 34px;
+    height: 34px;
+  }
+
+  .studio-dock {
+    right: 0.85rem;
+    bottom: 0.85rem;
   }
 }
