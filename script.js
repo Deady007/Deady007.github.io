@@ -496,6 +496,9 @@ function skipCurrentChapter() {
   sec.querySelectorAll(".story-line mark.hl .word-wrap").forEach((w) => w.classList.add("lit"));
   unlockedUpTo = Math.max(unlockedUpTo, targetIdx + 1);
   applyLocks();
+if (hasSeenStory()) {
+  skipAllChapters();
+}
   if (targetIdx + 1 < sections.length) {
     flyCompanionToSection(targetIdx + 1, () => typeChapter(targetIdx + 1));
   } else {
@@ -530,9 +533,14 @@ function flyCompanionToSection(nextIdx, callback) {
   });
 }
 
+const STORY_SEEN_KEY = "vp_companion_seen_v1";
+const markStorySeen = () => { try { localStorage.setItem(STORY_SEEN_KEY, "1"); } catch {} };
+const hasSeenStory = () => { try { return localStorage.getItem(STORY_SEEN_KEY) === "1"; } catch { return false; } };
+
 function typeChapter(secIdx) {
   const sec = sections[secIdx];
   if (!sec || typedDone.has(secIdx) || activeTypingIdx === secIdx) return;
+  markStorySeen();
   activeTypingIdx = secIdx;
 
   const chars = Array.from(sec.querySelectorAll(".story-line .c"));
@@ -541,6 +549,9 @@ function typeChapter(secIdx) {
     activeTypingIdx = null;
     unlockedUpTo = Math.max(unlockedUpTo, secIdx + 1);
     applyLocks();
+if (hasSeenStory()) {
+  skipAllChapters();
+}
     return;
   }
 
@@ -567,6 +578,9 @@ function typeChapter(secIdx) {
         activeTypingIdx = null;
         unlockedUpTo = Math.max(unlockedUpTo, secIdx + 1);
         applyLocks();
+if (hasSeenStory()) {
+  skipAllChapters();
+}
         if (secIdx + 1 < sections.length) {
           setTimeout(() => {
             flyCompanionToSection(secIdx + 1, () => typeChapter(secIdx + 1));
@@ -652,6 +666,9 @@ document.querySelectorAll('a[href^="#"]').forEach((a) => {
 });
 
 applyLocks();
+if (hasSeenStory()) {
+  skipAllChapters();
+}
 
 const revealObs = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
@@ -689,6 +706,7 @@ window.addEventListener("load", updateScrollRail);
 updateScrollRail();
 
 function skipAllChapters() {
+  markStorySeen();
   activeTypingIdx = null;
   petActive = false;
   petReturning = false;
@@ -713,6 +731,30 @@ function skipAllChapters() {
 
 const skipBtn = document.getElementById("skip-all-btn");
 if (skipBtn) skipBtn.addEventListener("click", skipAllChapters);
+
+const replayBtn = document.getElementById("replay-story-btn");
+if (replayBtn) {
+  replayBtn.addEventListener("click", () => {
+    activeTypingIdx = null;
+    petActive = false;
+    petReturning = false;
+    if (companion) companion.classList.remove("active");
+    visited.clear();
+    visited.add(0);
+    typedDone.clear();
+    typedDone.add(0);
+    unlockedUpTo = 1;
+    document.querySelectorAll(".story-line .c").forEach((c) => c.classList.remove("on"));
+    document.querySelectorAll(".story-line mark.hl .word-wrap").forEach((w) => w.classList.remove("lit"));
+    if (skipBtn) skipBtn.style.display = "";
+    applyLocks();
+    if (studioFlyout && studioTrigger) {
+      studioFlyout.classList.add("hidden");
+      studioTrigger.setAttribute("aria-expanded", "false");
+    }
+    scrollToSection(1);
+  });
+}
 
 document.addEventListener("keydown", (e) => {
   const tag = document.activeElement?.tagName;
