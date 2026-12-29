@@ -6,22 +6,22 @@
   <title>Privacy Policy — API &amp; QA Sentinel</title>
   <style>
     :root {
-      color-scheme: light dark;
-      --bg: #0b0f19;
-      --card: #111829;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: rgba(148, 163, 184, 0.2);
-      --accent: #38bdf8;
+      color-scheme: dark light;
+      --bg: #181816;
+      --card: #20201d;
+      --text: #f3f2ee;
+      --muted: #a6a49b;
+      --border: #363631;
+      --accent: #93c5fd;
     }
     @media (prefers-color-scheme: light) {
       :root {
-        --bg: #f8fafc;
+        --bg: #f6f4ee;
         --card: #ffffff;
-        --text: #0f172a;
-        --muted: #475569;
-        --border: rgba(15, 23, 42, 0.14);
-        --accent: #0284c7;
+        --text: #181816;
+        --muted: #57554d;
+        --border: #d4d0c5;
+        --accent: #1d4ed8;
       }
     }
     body {
@@ -37,34 +37,37 @@
       margin: 0 auto;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 4px;
       padding: 32px;
     }
     h1 { margin-top: 0; font-size: 1.75rem; }
     h2 { margin-top: 1.75rem; font-size: 1.15rem; }
     .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
     a { color: var(--accent); }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
   </style>
 </head>
 <body>
   <main>
     <h1>Privacy Policy for API &amp; QA Sentinel</h1>
-    <p class="meta">Last updated: December 29, 2026</p>
+    <p class="meta">Last updated: December 29, 2026 (v2.1.0)</p>
 
-    <p><strong>API &amp; QA Sentinel</strong> processes network request diagnostics, runtime JavaScript errors, and on-demand page screenshots strictly inside your browser on your local device.</p>
+    <p><strong>API &amp; QA Sentinel</strong> processes network request diagnostics, cross-reload endpoint behavior summaries, on-demand webpage scraping, runtime JavaScript errors, and tab screenshots strictly inside your browser on your local device.</p>
 
     <h2>1. What Data Is Handled</h2>
     <ul>
-      <li><strong>Session Network &amp; Error Diagnostics:</strong> When recording is enabled, request URLs, HTTP status codes, timing metrics, header/payload previews, and JavaScript console errors for active tabs are held temporarily in local browser session memory.</li>
-      <li><strong>On-Demand Screenshots &amp; Bug Drafts:</strong> When you trigger "Snap Bug" or the keyboard shortcut, a screenshot of the visible tab and any bug report drafts you explicitly save are stored locally in browser storage.</li>
-      <li><strong>Preferences:</strong> Latency/payload thresholds and light/dark display preferences are stored locally via extension storage.</li>
+      <li><strong>Session Network &amp; Error Diagnostics:</strong> When recording is active, request URLs, HTTP status codes, timing metrics, payload previews, and JavaScript console errors for open tabs are held temporarily in local browser session memory.</li>
+      <li><strong>Stored Per-Site API Behavior:</strong> When enabled in settings, aggregated endpoint summaries (method, pathname, hit/error/slow counts, average latency/size, and last sanitized sample) are stored locally per host so metrics survive page reloads. Sensitive authentication headers are redacted automatically before storage.</li>
+      <li><strong>On-Demand Webpage Scraping &amp; Exports:</strong> When you click "Scan Page", extracted tables, links, emails, metadata, and CSS selector results are computed in your active tab solely for display or direct export to your clipboard or computer as CSV/JSON.</li>
+      <li><strong>On-Demand Screenshots &amp; Bug Drafts:</strong> When you trigger "Snap Bug" or the keyboard shortcut, a visible-tab screenshot and any bug drafts or behavior snapshots you save stay strictly in local browser storage.</li>
+      <li><strong>Preferences:</strong> Custom latency/payload thresholds and Matte Dark / Warm Paper Light theme preferences are stored locally.</li>
     </ul>
 
     <h2>2. Data Transmission &amp; Third-Party Sharing</h2>
-    <p><strong>None.</strong> This extension does not transmit, upload, sell, or share any browsing activity, captured payloads, screenshots, analytics, or personal information to any external server or third party. No analytics SDKs, remote scripts, or cloud sync services are used.</p>
+    <p><strong>None.</strong> This extension does not transmit, upload, sell, or share any browsing history, scraped content, captured payloads, screenshots, analytics, or personal information to any external server or third party. No analytics SDKs, remote scripts, or cloud sync services are used.</p>
 
     <h2>3. Sensitive Header Redaction &amp; Controls</h2>
-    <p>Generated cURL snippets and bug reports automatically redact <code>Authorization</code> and <code>Cookie</code> headers. You can pause monitoring at any time with the <strong>REC / PAUSED</strong> toggle, clear captured tab traces with one click, delete saved drafts, or uninstall the extension to remove all stored data immediately.</p>
+    <p>Stored endpoint samples, HAR 1.2 exports, generated cURL snippets, and bug reports automatically redact <code>Authorization</code>, <code>Cookie</code>, <code>Set-Cookie</code>, <code>X-API-Key</code>, and <code>Proxy-Authorization</code> headers. You can pause monitoring with the <strong>REC</strong> toggle, disable cross-reload behavior persistence in Settings, clear per-site history with <strong>Clear Host</strong>, or uninstall the extension at any time to remove all stored data immediately.</p>
 
     <h2>4. Contact</h2>
     <p>For privacy questions or support, email <a href="mailto:parmarviral397@gmail.com">parmarviral397@gmail.com</a> or visit <a href="https://deady007.github.io/">deady007.github.io</a>.</p>
