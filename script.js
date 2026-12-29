@@ -2,6 +2,7 @@
 const facts = [
   "Currently shaping AI ERP, ISO 17025 compliance & HRMS automation at Fiscal Ox.",
   "Built Atlas Copilot on Linux connecting Sprint0, Notion, Slack, Gmail & Obsidian.",
+  "Shipped API & QA Sentinel v2.1.0 — local MV3 network profiler, page scraper & QA reporter.",
   "Hands-on with AWS, Cloudflare tunnels, Docker, homelab OSes & IP networking.",
   "Completed Tata Group Cybersecurity Analyst & Deloitte Data Analytics simulations.",
   "BCA graduate from MSU Baroda (2022–2025) with Laravel, Python & TypeScript roots."

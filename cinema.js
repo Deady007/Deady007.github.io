@@ -100,14 +100,14 @@ const universes = [
   {
     start: 325,
     end: 361,
-    badge: "UNIVERSE 05 // SPRINT0 & STACK",
-    kicker: "05 / TECH STACK & SPRINT0 MOBILE",
+    badge: "UNIVERSE 05 // SHIPPED SYSTEMS",
+    kicker: "05 / SPRINT0 MOBILE & API SENTINEL",
     title: "SHIPPED SYSTEMS",
-    copy: `Built <mark>Sprint0 Mobile</mark> — a zero-dependency <mark>Node.js OAuth 2.0 PKCE</mark> MCP data visualizer with 11 passing E2E tests. Original Sprint0 credited to <mark>Fiscal Ox</mark>.`,
+    copy: `Built <mark>Sprint0 Mobile</mark> (Node.js OAuth 2.0 PKCE PWA, 11/11 E2E tests) and <mark>API &amp; QA Sentinel v2.1</mark> (local Chrome MV3 API profiler, CSV/JSON page scraper &amp; visual bug reporter, 7/7 tests).`,
     stats: [
-      { k: "LANGUAGES", v: "Python • TS • JS • PHP / Laravel" },
-      { k: "WEB & DATA", v: "React • Flask • Node • MySQL • MongoDB" },
-      { k: "PWA BUILD", v: "Sprint0 Mobile (11/11 Tests)" }
+      { k: "PWA BUILD", v: "Sprint0 Mobile (11/11 Tests)" },
+      { k: "CHROME MV3", v: "API & QA Sentinel v2.1 (7/7 Tests)" },
+      { k: "CORE STACK", v: "Python • TS • JS • PHP / Laravel" }
     ],
     color: "#60a5fa",
     type: "matrix",
